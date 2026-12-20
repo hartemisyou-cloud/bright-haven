@@ -57,6 +57,13 @@
       "when": 1797724800000,
       "tag": "0007_campaign_tickets_and_tracking",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797771306000,
+      "tag": "0008_campaign_checkout",
+      "breakpoints": true
     }
   ]
 }
