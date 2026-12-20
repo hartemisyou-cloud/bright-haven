@@ -1,0 +1,158 @@
+[
+  {
+    "file": "src/assets/adrian-cover.png.asset.json",
+    "sha256": "e1bdb02511dcb775e7ef3456cb14e1f8191c4ca6f2b0ff9cc4118415e7c2b7c1"
+  },
+  {
+    "file": "src/assets/adrian-organizer.jpg.asset.json",
+    "sha256": "d0cc633473abf68d556d1d5145f4e4c6a7a7f0b59a06cdaddea6fc64accd2b86"
+  },
+  {
+    "file": "src/assets/cancer-1.jpg.asset.json",
+    "sha256": "1e7eeb468ccd78a590cbc18970d6f86589fb6a850914f8657abae21e33f339a7"
+  },
+  {
+    "file": "src/assets/cancer-2.jpg.asset.json",
+    "sha256": "91c5fe6fcab22839e814042959ec6f9eb725d5b3061996711ad0c15fe18f49db"
+  },
+  {
+    "file": "src/assets/cancer-3.jpg.asset.json",
+    "sha256": "3c8549f69cc57f872ede1231007c49b2681ffdd0cbac86ec054e8014dc8081b0"
+  },
+  {
+    "file": "src/assets/cancer-4.jpg.asset.json",
+    "sha256": "501b7c74c45acc8f5a49cd0eb262dc21aff44e7b5a24c436148ff1806be6fd31"
+  },
+  {
+    "file": "src/assets/cancer-cover.jpg.asset.json",
+    "sha256": "24bc18a39a7c8a98bfe125e8cea6a00baa6b17416494f6c167d9bcd24da708d7"
+  },
+  {
+    "file": "src/assets/deontae-1.jpg.asset.json",
+    "sha256": "f310fd3ad0ef285c4d0e4d41bc1afea9a3c48785e03c93ea27873c009c173879"
+  },
+  {
+    "file": "src/assets/deontae-cover.png.asset.json",
+    "sha256": "7e67717a9cd03c4709f88fd59ba77e6372872e6239d32ba9637eba983a5370e7"
+  },
+  {
+    "file": "src/assets/gio-1.jpg.asset.json",
+    "sha256": "76daa28f72850970c4d928ce0e29e3bd631302900ad27001d16d6149b2a91e4b"
+  },
+  {
+    "file": "src/assets/gio-cover.png.asset.json",
+    "sha256": "64bdd67ed56267952ab6f1ac607e9eb5a1f973a907d2a4c3ba28719e406bf695"
+  },
+  {
+    "file": "src/assets/girls-cover.jpg.asset.json",
+    "sha256": "c66f71fa87b5c571f6c2733e950c02d365a84377aae82be68a37841e06e3a371"
+  },
+  {
+    "file": "src/assets/grace-1.jpg.asset.json",
+    "sha256": "68f88660bff43798a513c1e1657bc9af3444c8a03e0c145faf4a314a2fa06622"
+  },
+  {
+    "file": "src/assets/grace-2.jpg.asset.json",
+    "sha256": "db696ed67355af0b7be23e6509391fc2377c3ae78f4481456d207424c0e3d7c4"
+  },
+  {
+    "file": "src/assets/grace-cover.png.asset.json",
+    "sha256": "dc1dc11bc4c2a5e78b9ec62e31df0b2b1854647681ac5a2695a0ca41c1c4f736"
+  },
+  {
+    "file": "src/assets/grace-organizer.jpg.asset.json",
+    "sha256": "77adeca94bb562ec60746def61d8652ac600357c5838450687684c47de178c7c"
+  },
+  {
+    "file": "src/assets/grayson-1.jpg.asset.json",
+    "sha256": "0ce82fa5b6077484a3306ea5389458e1b6665900e8cff627183badcdbf9d28c2"
+  },
+  {
+    "file": "src/assets/grayson-2.jpg.asset.json",
+    "sha256": "33163243c5399eab61cf98f87b5a0b18c182bfce209a106a580d8387a1d43eb8"
+  },
+  {
+    "file": "src/assets/grayson-3.jpg.asset.json",
+    "sha256": "3f73ee34dcb4d533c816812c4993b1d656a6bb60a3731c290ed68a2a3c24982c"
+  },
+  {
+    "file": "src/assets/grayson-cover.jpg.asset.json",
+    "sha256": "f7b6075c893f7220d42818eb30b9a9977a67b4609f50deb3c6d601d3790a5ee6"
+  },
+  {
+    "file": "src/assets/heart-1.jpg.asset.json",
+    "sha256": "72b0b8f24738c33fb015967ec674af563afb50e7d1c5c38e4c1070cd66572cb8"
+  },
+  {
+    "file": "src/assets/heart-cover.jpg.asset.json",
+    "sha256": "c9a5747f6383a3aa62ae94acdbf76f4aec2861023c8f63cdf1aef06363ee8301"
+  },
+  {
+    "file": "src/assets/jessica-cover.jpg.asset.json",
+    "sha256": "4b0efd4cb75c58daa97726a64d11b28a5da1b6381fc67b3ddafcdd8e63aa8b0c"
+  },
+  {
+    "file": "src/assets/jessica-organizer.jpg.asset.json",
+    "sha256": "411d87f7d2802e5213636d21c30b64bf43a2a5770164bcc777335afdf0520858"
+  },
+  {
+    "file": "src/assets/kids-hope-1.jpg.asset.json",
+    "sha256": "fa553e039d2f005831f3f930de1aa0523683cce40f8b46fd4a93570e2a4bbbe9"
+  },
+  {
+    "file": "src/assets/kids-hope-2.jpg.asset.json",
+    "sha256": "08349b10ca0e8287f2a746e5eaa4cd71c90b45e2f3b50802f918c592c7db5f75"
+  },
+  {
+    "file": "src/assets/kids-hope-cover.jpg.asset.json",
+    "sha256": "07299bd019a39eaf13729e723ef5e3cd75cb0cfbb7438523a49923602035cb63"
+  },
+  {
+    "file": "src/assets/kids-hope-organizer.jpg.asset.json",
+    "sha256": "6698a8d2b5c9744d4240ef454cd5837dad1fea854c6ae79103d951bdb9589845"
+  },
+  {
+    "file": "src/assets/lilly-recovered-cover.webp.asset.json",
+    "sha256": "f23f6afa7e8a8961227b91be68f00dfb23eb8dcbee0bb00bee1797f1ce6b5bdf"
+  },
+  {
+    "file": "src/assets/nathan-1.jpg.asset.json",
+    "sha256": "ee74606e112849f5413b00365c4d2c312a0eaedc564ce7c533d65b5db2fc7038"
+  },
+  {
+    "file": "src/assets/nathan-2.webp.asset.json",
+    "sha256": "37440e01240211d1b5a8de92cd63962ef371d3c4cd882825a77504338057cbac"
+  },
+  {
+    "file": "src/assets/nathan-3.jpg.asset.json",
+    "sha256": "b9018575a6960b72e5455d23f65fdf7ef381a1769d2cd240f8f14e76793b2dbd"
+  },
+  {
+    "file": "src/assets/nathan-cover.jpg.asset.json",
+    "sha256": "5b76cf2e564cb9bbd24f356bf895540ae282385c4e869745eb4f2c0f67b79288"
+  },
+  {
+    "file": "src/assets/victoria-cover.jpg.asset.json",
+    "sha256": "3e223dc43b3899260896b4c2ebcd63eead856bdaae6ec442f2477c46c6d6de17"
+  },
+  {
+    "file": "src/assets/victoria-organizer.jpg.asset.json",
+    "sha256": "eaf6af7368f24365c6c8d998a695baa9815a2c1af090d3faabe8a4275ffa0378"
+  },
+  {
+    "file": "src/assets/wyatt-gofundme-1.jpeg.asset.json",
+    "sha256": "cfa60af98ba5db11285f5be4f458cd7551899057ee2c74aca38013ed143a7120"
+  },
+  {
+    "file": "src/assets/wyatt-gofundme-2.jpeg.asset.json",
+    "sha256": "4bf96a827010982179210b4237c307ba5c8f580fae80312ad8ae79c8a6c51a91"
+  },
+  {
+    "file": "src/assets/wyatt-gofundme-3.jpeg.asset.json",
+    "sha256": "ef2caa450b44cfa589588088ab05ca19351a25af49d91ca8a319aeb33575af4c"
+  },
+  {
+    "file": "src/assets/wyatt-gofundme-cover.png.asset.json",
+    "sha256": "78e4f5e60462e4d04a9247cc3308341b1ea7d2e781c32d077847902b1d938336"
+  }
+]

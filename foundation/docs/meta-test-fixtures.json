@@ -1,0 +1,259 @@
+{
+  "generated_from": "src/routes/api/public/meta-capi.ts (real handler, local fake env, mocked fetch; no external calls)",
+  "generated_at": "2026-10-02T23:19:35.257Z",
+  "api_version": "v21.0",
+  "expected_pixel_id": "3390495704454901",
+  "event_source_origin": "https://www.heartunitedfoundation.org",
+  "notes": [
+    "access_token removed from every payload; send it in the JSON body (not URL) when testing.",
+    "Replace event_time and event_id placeholders at send time (current unix seconds / random UUID); add test_event_code for Test Events.",
+    "user_data uses only example.com / RFC 5737 IP (192.0.2.10) / fictitious fbp/fbc; em is SHA-256 of fixture@example.com. Real site call sites send no userData.",
+    "Purchase and Donate are rejected by this handler (400) and intentionally absent; the central hub is the only Purchase sender.",
+    "NOT_WIRED = accepted by the allowlist but no site code triggers it."
+  ],
+  "counts": {
+    "total": 8,
+    "implemented": 3,
+    "allowed_only": 5,
+    "blocked_not_included": [
+      "Purchase",
+      "Donate"
+    ]
+  },
+  "events": [
+    {
+      "event_name": "PageView",
+      "status": "implemented",
+      "wiring": "WIRED",
+      "graph_url_path": "/v21.0/3390495704454901/events",
+      "graph_payload": {
+        "data": [
+          {
+            "event_name": "PageView",
+            "event_time": "<REPLACE_WITH_CURRENT_UNIX_SECONDS>",
+            "event_id": "<REPLACE_WITH_RANDOM_UUID>",
+            "event_source_url": "https://www.heartunitedfoundation.org/",
+            "action_source": "website",
+            "user_data": {
+              "fbp": "fb.1.1700000000000.1234567890",
+              "fbc": "fb.1.1700000000000.EXAMPLEFBCLID",
+              "client_ip_address": "192.0.2.10",
+              "client_user_agent": "Mozilla/5.0 (fixture)",
+              "em": [
+                "cf433b35f6f1e6d019b6f6ede66e64d47c54059d5aef3b6eb2564351840aae14"
+              ]
+            },
+            "custom_data": {}
+          }
+        ]
+      }
+    },
+    {
+      "event_name": "ViewContent",
+      "status": "implemented",
+      "wiring": "WIRED",
+      "graph_url_path": "/v21.0/3390495704454901/events",
+      "graph_payload": {
+        "data": [
+          {
+            "event_name": "ViewContent",
+            "event_time": "<REPLACE_WITH_CURRENT_UNIX_SECONDS>",
+            "event_id": "<REPLACE_WITH_RANDOM_UUID>",
+            "event_source_url": "https://www.heartunitedfoundation.org/campaigns/example-campaign",
+            "action_source": "website",
+            "user_data": {
+              "fbp": "fb.1.1700000000000.1234567890",
+              "fbc": "fb.1.1700000000000.EXAMPLEFBCLID",
+              "client_ip_address": "192.0.2.10",
+              "client_user_agent": "Mozilla/5.0 (fixture)",
+              "em": [
+                "cf433b35f6f1e6d019b6f6ede66e64d47c54059d5aef3b6eb2564351840aae14"
+              ]
+            },
+            "custom_data": {
+              "content_type": "product",
+              "content_name": "Example Campaign",
+              "content_ids": [
+                "example-campaign"
+              ],
+              "content_category": "Health",
+              "currency": "USD",
+              "value": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "event_name": "InitiateCheckout",
+      "status": "implemented",
+      "wiring": "WIRED",
+      "graph_url_path": "/v21.0/3390495704454901/events",
+      "graph_payload": {
+        "data": [
+          {
+            "event_name": "InitiateCheckout",
+            "event_time": "<REPLACE_WITH_CURRENT_UNIX_SECONDS>",
+            "event_id": "<REPLACE_WITH_RANDOM_UUID>",
+            "event_source_url": "https://www.heartunitedfoundation.org/campaigns/example-campaign",
+            "action_source": "website",
+            "user_data": {
+              "fbp": "fb.1.1700000000000.1234567890",
+              "fbc": "fb.1.1700000000000.EXAMPLEFBCLID",
+              "client_ip_address": "192.0.2.10",
+              "client_user_agent": "Mozilla/5.0 (fixture)",
+              "em": [
+                "cf433b35f6f1e6d019b6f6ede66e64d47c54059d5aef3b6eb2564351840aae14"
+              ]
+            },
+            "custom_data": {
+              "value": 1,
+              "currency": "USD",
+              "content_type": "product",
+              "content_name": "Example Campaign",
+              "content_ids": [
+                "example-campaign"
+              ],
+              "num_items": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "event_name": "Search",
+      "status": "allowed_only",
+      "wiring": "NOT_WIRED",
+      "graph_url_path": "/v21.0/3390495704454901/events",
+      "graph_payload": {
+        "data": [
+          {
+            "event_name": "Search",
+            "event_time": "<REPLACE_WITH_CURRENT_UNIX_SECONDS>",
+            "event_id": "<REPLACE_WITH_RANDOM_UUID>",
+            "event_source_url": "https://www.heartunitedfoundation.org/",
+            "action_source": "website",
+            "user_data": {
+              "fbp": "fb.1.1700000000000.1234567890",
+              "fbc": "fb.1.1700000000000.EXAMPLEFBCLID",
+              "client_ip_address": "192.0.2.10",
+              "client_user_agent": "Mozilla/5.0 (fixture)",
+              "em": [
+                "cf433b35f6f1e6d019b6f6ede66e64d47c54059d5aef3b6eb2564351840aae14"
+              ]
+            },
+            "custom_data": {}
+          }
+        ]
+      }
+    },
+    {
+      "event_name": "AddPaymentInfo",
+      "status": "allowed_only",
+      "wiring": "NOT_WIRED",
+      "graph_url_path": "/v21.0/3390495704454901/events",
+      "graph_payload": {
+        "data": [
+          {
+            "event_name": "AddPaymentInfo",
+            "event_time": "<REPLACE_WITH_CURRENT_UNIX_SECONDS>",
+            "event_id": "<REPLACE_WITH_RANDOM_UUID>",
+            "event_source_url": "https://www.heartunitedfoundation.org/",
+            "action_source": "website",
+            "user_data": {
+              "fbp": "fb.1.1700000000000.1234567890",
+              "fbc": "fb.1.1700000000000.EXAMPLEFBCLID",
+              "client_ip_address": "192.0.2.10",
+              "client_user_agent": "Mozilla/5.0 (fixture)",
+              "em": [
+                "cf433b35f6f1e6d019b6f6ede66e64d47c54059d5aef3b6eb2564351840aae14"
+              ]
+            },
+            "custom_data": {}
+          }
+        ]
+      }
+    },
+    {
+      "event_name": "Lead",
+      "status": "allowed_only",
+      "wiring": "NOT_WIRED",
+      "graph_url_path": "/v21.0/3390495704454901/events",
+      "graph_payload": {
+        "data": [
+          {
+            "event_name": "Lead",
+            "event_time": "<REPLACE_WITH_CURRENT_UNIX_SECONDS>",
+            "event_id": "<REPLACE_WITH_RANDOM_UUID>",
+            "event_source_url": "https://www.heartunitedfoundation.org/",
+            "action_source": "website",
+            "user_data": {
+              "fbp": "fb.1.1700000000000.1234567890",
+              "fbc": "fb.1.1700000000000.EXAMPLEFBCLID",
+              "client_ip_address": "192.0.2.10",
+              "client_user_agent": "Mozilla/5.0 (fixture)",
+              "em": [
+                "cf433b35f6f1e6d019b6f6ede66e64d47c54059d5aef3b6eb2564351840aae14"
+              ]
+            },
+            "custom_data": {}
+          }
+        ]
+      }
+    },
+    {
+      "event_name": "Contact",
+      "status": "allowed_only",
+      "wiring": "NOT_WIRED",
+      "graph_url_path": "/v21.0/3390495704454901/events",
+      "graph_payload": {
+        "data": [
+          {
+            "event_name": "Contact",
+            "event_time": "<REPLACE_WITH_CURRENT_UNIX_SECONDS>",
+            "event_id": "<REPLACE_WITH_RANDOM_UUID>",
+            "event_source_url": "https://www.heartunitedfoundation.org/contact",
+            "action_source": "website",
+            "user_data": {
+              "fbp": "fb.1.1700000000000.1234567890",
+              "fbc": "fb.1.1700000000000.EXAMPLEFBCLID",
+              "client_ip_address": "192.0.2.10",
+              "client_user_agent": "Mozilla/5.0 (fixture)",
+              "em": [
+                "cf433b35f6f1e6d019b6f6ede66e64d47c54059d5aef3b6eb2564351840aae14"
+              ]
+            },
+            "custom_data": {}
+          }
+        ]
+      }
+    },
+    {
+      "event_name": "CompleteRegistration",
+      "status": "allowed_only",
+      "wiring": "NOT_WIRED",
+      "graph_url_path": "/v21.0/3390495704454901/events",
+      "graph_payload": {
+        "data": [
+          {
+            "event_name": "CompleteRegistration",
+            "event_time": "<REPLACE_WITH_CURRENT_UNIX_SECONDS>",
+            "event_id": "<REPLACE_WITH_RANDOM_UUID>",
+            "event_source_url": "https://www.heartunitedfoundation.org/",
+            "action_source": "website",
+            "user_data": {
+              "fbp": "fb.1.1700000000000.1234567890",
+              "fbc": "fb.1.1700000000000.EXAMPLEFBCLID",
+              "client_ip_address": "192.0.2.10",
+              "client_user_agent": "Mozilla/5.0 (fixture)",
+              "em": [
+                "cf433b35f6f1e6d019b6f6ede66e64d47c54059d5aef3b6eb2564351840aae14"
+              ]
+            },
+            "custom_data": {}
+          }
+        ]
+      }
+    }
+  ]
+}

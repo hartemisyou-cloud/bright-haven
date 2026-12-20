@@ -1,0 +1,15 @@
+# Louis campaign source
+
+- Original fundraiser: https://www.paypal.com/pools/c/9trhrBRigW
+- Source profile: https://www.tiktok.com/@kindness2560
+- Photo provenance: owner-supplied `louis-cover.png`, a real unretouched cropped frame (500×312) at 18.4046 seconds of https://www.tiktok.com/@kindness2560/video/7692211876352019720. Used for beneficiary Louis's cover/gallery and image metadata, not organizer identity. No replacement portrait generated.
+- Owner-provided fresh snapshot, October 31, 2026: EUR 412.79 raised / EUR 7,800 goal; 49 donors; organizer Beatrice Lazzarini. Source snapshot was supplied by the owner, not independently re-fetched in this implementation.
+- Conversion: https://api.frankfurter.dev/v1/latest?base=EUR&symbols=USD — owner-provided October 30, 2026 rate, EUR 1 = USD 1.1172. USD raised 461.17, rounded goal 8,714. These are imported source progress, not new site transactions.
+- October 31, 2026 owner override: display USD 1,300 raised and USD 10,000 goal instead of the converted source progress. Source donor count, individual donations and original timestamps remain unchanged; this display adjustment does not represent new site transactions.
+- Health category explicitly selected by the owner, overriding the source's Animals & Pets category.
+- The English story is the owner's third-person editorial adaptation, not direct quotations. On October 31, 2026, the owner requested removal of the final source/snapshot paragraph from the visible story; provenance and conversion remain documented here.
+- No verified relationship/location, original creation date, organizer history, deadline or updates supplied; none invented. Neutral Heart United symbol retained for Beatrice.
+- October 31, 2026: public PayPal page and embedded `transactions` state independently fetched. Ten source rows were available in the initial public snapshot; nine were imported, omitting the EUR 1 donation of October 28 at 22:02:50Z at the owner's request. Older donations behind “Show more” were not retrieved; the total remains 49 donors, not a claim that all 49 rows are imported.
+- Imported source rows in newest-first order (original currency EUR): Anonymous 20 — 2026-10-30T23:30:41.000Z; Anonymous 20 — 2026-10-30T14:25:30.000Z; Anonymous 20 — 2026-10-30T07:25:53.000Z; Anonymous 10 — 2026-10-28T18:35:48.000Z; Hiểu Nguyễn 5 — 2026-10-28T05:01:59.000Z; Anonymous 5 — 2026-10-25T23:00:39.000Z; Lukas Gneiding 10 — 2026-10-25T07:47:53.000Z; Anonymous 10 — 2026-10-25T01:45:53.000Z; Hiểu Nguyễn 5 — 2026-10-25T01:20:10.000Z.
+- Donor amounts use the same 1.1172 EUR/USD snapshot rate as progress, rounded to cents: EUR 20 → USD 22.34, EUR 10 → USD 11.17, EUR 5 → USD 5.59. Original ISO timestamps are preserved and formatted by the existing donor-time formatter. No ticket rounding, random donors, invented dates or new transactions.
+- Existing site checkout remains the donation destination; PayPal is a source reference only. No payments, external tracking events or publication performed for validation.

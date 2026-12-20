@@ -1,0 +1,62 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797387368004,
+      "tag": "0000_rookfold_catalog_accounts_cart",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797388564785,
+      "tag": "0001_transactions_support_settings",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797388682152,
+      "tag": "0002_policies",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797392783350,
+      "tag": "0003_editable_categories",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797392883602,
+      "tag": "0004_durable_contract_and_atomic_records",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797394124111,
+      "tag": "0005_final_review_company_refunds_policies",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797395927217,
+      "tag": "0006_scope_public_policy_and_merchant_reads",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797724800000,
+      "tag": "0007_campaign_tickets_and_tracking",
+      "breakpoints": true
+    }
+  ]
+}

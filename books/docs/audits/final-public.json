@@ -1,0 +1,1149 @@
+{
+  "responsive": [
+    {
+      "path": "/",
+      "width": 360,
+      "ok": true
+    },
+    {
+      "path": "/books",
+      "width": 360,
+      "ok": true
+    },
+    {
+      "path": "/books/the-indigo-ledger",
+      "width": 360,
+      "ok": true
+    },
+    {
+      "path": "/books/the-case-desk",
+      "width": 360,
+      "ok": true
+    },
+    {
+      "path": "/cart",
+      "width": 360,
+      "ok": true
+    },
+    {
+      "path": "/auth",
+      "width": 360,
+      "ok": true
+    },
+    {
+      "path": "/library",
+      "width": 360,
+      "ok": true
+    },
+    {
+      "path": "/admin",
+      "width": 360,
+      "ok": true
+    },
+    {
+      "path": "/policies/terms-of-service",
+      "width": 360,
+      "ok": true
+    },
+    {
+      "path": "/policies/terms-of-sale",
+      "width": 360,
+      "ok": true
+    },
+    {
+      "path": "/policies/privacy",
+      "width": 360,
+      "ok": true
+    },
+    {
+      "path": "/policies/refunds",
+      "width": 360,
+      "ok": true
+    },
+    {
+      "path": "/policies/digital-delivery",
+      "width": 360,
+      "ok": true
+    },
+    {
+      "path": "/policies/payment-security",
+      "width": 360,
+      "ok": true
+    },
+    {
+      "path": "/policies/copyright-licensing",
+      "width": 360,
+      "ok": true
+    },
+    {
+      "path": "/contact",
+      "width": 360,
+      "ok": true
+    },
+    {
+      "path": "/withdraw",
+      "width": 360,
+      "ok": true
+    },
+    {
+      "path": "/about",
+      "width": 360,
+      "ok": true
+    },
+    {
+      "path": "/faq",
+      "width": 360,
+      "ok": true
+    },
+    {
+      "path": "/",
+      "width": 390,
+      "ok": true
+    },
+    {
+      "path": "/books",
+      "width": 390,
+      "ok": true
+    },
+    {
+      "path": "/books/the-indigo-ledger",
+      "width": 390,
+      "ok": true
+    },
+    {
+      "path": "/books/the-case-desk",
+      "width": 390,
+      "ok": true
+    },
+    {
+      "path": "/cart",
+      "width": 390,
+      "ok": true
+    },
+    {
+      "path": "/auth",
+      "width": 390,
+      "ok": true
+    },
+    {
+      "path": "/library",
+      "width": 390,
+      "ok": true
+    },
+    {
+      "path": "/admin",
+      "width": 390,
+      "ok": true
+    },
+    {
+      "path": "/policies/terms-of-service",
+      "width": 390,
+      "ok": true
+    },
+    {
+      "path": "/policies/terms-of-sale",
+      "width": 390,
+      "ok": true
+    },
+    {
+      "path": "/policies/privacy",
+      "width": 390,
+      "ok": true
+    },
+    {
+      "path": "/policies/refunds",
+      "width": 390,
+      "ok": true
+    },
+    {
+      "path": "/policies/digital-delivery",
+      "width": 390,
+      "ok": true
+    },
+    {
+      "path": "/policies/payment-security",
+      "width": 390,
+      "ok": true
+    },
+    {
+      "path": "/policies/copyright-licensing",
+      "width": 390,
+      "ok": true
+    },
+    {
+      "path": "/contact",
+      "width": 390,
+      "ok": true
+    },
+    {
+      "path": "/withdraw",
+      "width": 390,
+      "ok": true
+    },
+    {
+      "path": "/about",
+      "width": 390,
+      "ok": true
+    },
+    {
+      "path": "/faq",
+      "width": 390,
+      "ok": true
+    },
+    {
+      "path": "/",
+      "width": 430,
+      "ok": true
+    },
+    {
+      "path": "/books",
+      "width": 430,
+      "ok": true
+    },
+    {
+      "path": "/books/the-indigo-ledger",
+      "width": 430,
+      "ok": true
+    },
+    {
+      "path": "/books/the-case-desk",
+      "width": 430,
+      "ok": true
+    },
+    {
+      "path": "/cart",
+      "width": 430,
+      "ok": true
+    },
+    {
+      "path": "/auth",
+      "width": 430,
+      "ok": true
+    },
+    {
+      "path": "/library",
+      "width": 430,
+      "ok": true
+    },
+    {
+      "path": "/admin",
+      "width": 430,
+      "ok": true
+    },
+    {
+      "path": "/policies/terms-of-service",
+      "width": 430,
+      "ok": true
+    },
+    {
+      "path": "/policies/terms-of-sale",
+      "width": 430,
+      "ok": true
+    },
+    {
+      "path": "/policies/privacy",
+      "width": 430,
+      "ok": true
+    },
+    {
+      "path": "/policies/refunds",
+      "width": 430,
+      "ok": true
+    },
+    {
+      "path": "/policies/digital-delivery",
+      "width": 430,
+      "ok": true
+    },
+    {
+      "path": "/policies/payment-security",
+      "width": 430,
+      "ok": true
+    },
+    {
+      "path": "/policies/copyright-licensing",
+      "width": 430,
+      "ok": true
+    },
+    {
+      "path": "/contact",
+      "width": 430,
+      "ok": true
+    },
+    {
+      "path": "/withdraw",
+      "width": 430,
+      "ok": true
+    },
+    {
+      "path": "/about",
+      "width": 430,
+      "ok": true
+    },
+    {
+      "path": "/faq",
+      "width": 430,
+      "ok": true
+    },
+    {
+      "path": "/",
+      "width": 768,
+      "ok": true
+    },
+    {
+      "path": "/books",
+      "width": 768,
+      "ok": true
+    },
+    {
+      "path": "/books/the-indigo-ledger",
+      "width": 768,
+      "ok": true
+    },
+    {
+      "path": "/books/the-case-desk",
+      "width": 768,
+      "ok": true
+    },
+    {
+      "path": "/cart",
+      "width": 768,
+      "ok": true
+    },
+    {
+      "path": "/auth",
+      "width": 768,
+      "ok": true
+    },
+    {
+      "path": "/library",
+      "width": 768,
+      "ok": true
+    },
+    {
+      "path": "/admin",
+      "width": 768,
+      "ok": true
+    },
+    {
+      "path": "/policies/terms-of-service",
+      "width": 768,
+      "ok": true
+    },
+    {
+      "path": "/policies/terms-of-sale",
+      "width": 768,
+      "ok": true
+    },
+    {
+      "path": "/policies/privacy",
+      "width": 768,
+      "ok": true
+    },
+    {
+      "path": "/policies/refunds",
+      "width": 768,
+      "ok": true
+    },
+    {
+      "path": "/policies/digital-delivery",
+      "width": 768,
+      "ok": true
+    },
+    {
+      "path": "/policies/payment-security",
+      "width": 768,
+      "ok": true
+    },
+    {
+      "path": "/policies/copyright-licensing",
+      "width": 768,
+      "ok": true
+    },
+    {
+      "path": "/contact",
+      "width": 768,
+      "ok": true
+    },
+    {
+      "path": "/withdraw",
+      "width": 768,
+      "ok": true
+    },
+    {
+      "path": "/about",
+      "width": 768,
+      "ok": true
+    },
+    {
+      "path": "/faq",
+      "width": 768,
+      "ok": true
+    },
+    {
+      "path": "/",
+      "width": 1024,
+      "ok": true
+    },
+    {
+      "path": "/books",
+      "width": 1024,
+      "ok": true
+    },
+    {
+      "path": "/books/the-indigo-ledger",
+      "width": 1024,
+      "ok": true
+    },
+    {
+      "path": "/books/the-case-desk",
+      "width": 1024,
+      "ok": true
+    },
+    {
+      "path": "/cart",
+      "width": 1024,
+      "ok": true
+    },
+    {
+      "path": "/auth",
+      "width": 1024,
+      "ok": true
+    },
+    {
+      "path": "/library",
+      "width": 1024,
+      "ok": true
+    },
+    {
+      "path": "/admin",
+      "width": 1024,
+      "ok": true
+    },
+    {
+      "path": "/policies/terms-of-service",
+      "width": 1024,
+      "ok": true
+    },
+    {
+      "path": "/policies/terms-of-sale",
+      "width": 1024,
+      "ok": true
+    },
+    {
+      "path": "/policies/privacy",
+      "width": 1024,
+      "ok": true
+    },
+    {
+      "path": "/policies/refunds",
+      "width": 1024,
+      "ok": true
+    },
+    {
+      "path": "/policies/digital-delivery",
+      "width": 1024,
+      "ok": true
+    },
+    {
+      "path": "/policies/payment-security",
+      "width": 1024,
+      "ok": true
+    },
+    {
+      "path": "/policies/copyright-licensing",
+      "width": 1024,
+      "ok": true
+    },
+    {
+      "path": "/contact",
+      "width": 1024,
+      "ok": true
+    },
+    {
+      "path": "/withdraw",
+      "width": 1024,
+      "ok": true
+    },
+    {
+      "path": "/about",
+      "width": 1024,
+      "ok": true
+    },
+    {
+      "path": "/faq",
+      "width": 1024,
+      "ok": true
+    },
+    {
+      "path": "/",
+      "width": 1440,
+      "ok": true
+    },
+    {
+      "path": "/books",
+      "width": 1440,
+      "ok": true
+    },
+    {
+      "path": "/books/the-indigo-ledger",
+      "width": 1440,
+      "ok": true
+    },
+    {
+      "path": "/books/the-case-desk",
+      "width": 1440,
+      "ok": true
+    },
+    {
+      "path": "/cart",
+      "width": 1440,
+      "ok": true
+    },
+    {
+      "path": "/auth",
+      "width": 1440,
+      "ok": true
+    },
+    {
+      "path": "/library",
+      "width": 1440,
+      "ok": true
+    },
+    {
+      "path": "/admin",
+      "width": 1440,
+      "ok": true
+    },
+    {
+      "path": "/policies/terms-of-service",
+      "width": 1440,
+      "ok": true
+    },
+    {
+      "path": "/policies/terms-of-sale",
+      "width": 1440,
+      "ok": true
+    },
+    {
+      "path": "/policies/privacy",
+      "width": 1440,
+      "ok": true
+    },
+    {
+      "path": "/policies/refunds",
+      "width": 1440,
+      "ok": true
+    },
+    {
+      "path": "/policies/digital-delivery",
+      "width": 1440,
+      "ok": true
+    },
+    {
+      "path": "/policies/payment-security",
+      "width": 1440,
+      "ok": true
+    },
+    {
+      "path": "/policies/copyright-licensing",
+      "width": 1440,
+      "ok": true
+    },
+    {
+      "path": "/contact",
+      "width": 1440,
+      "ok": true
+    },
+    {
+      "path": "/withdraw",
+      "width": 1440,
+      "ok": true
+    },
+    {
+      "path": "/about",
+      "width": 1440,
+      "ok": true
+    },
+    {
+      "path": "/faq",
+      "width": 1440,
+      "ok": true
+    },
+    {
+      "path": "/",
+      "width": 1920,
+      "ok": true
+    },
+    {
+      "path": "/books",
+      "width": 1920,
+      "ok": true
+    },
+    {
+      "path": "/books/the-indigo-ledger",
+      "width": 1920,
+      "ok": true
+    },
+    {
+      "path": "/books/the-case-desk",
+      "width": 1920,
+      "ok": true
+    },
+    {
+      "path": "/cart",
+      "width": 1920,
+      "ok": true
+    },
+    {
+      "path": "/auth",
+      "width": 1920,
+      "ok": true
+    },
+    {
+      "path": "/library",
+      "width": 1920,
+      "ok": true
+    },
+    {
+      "path": "/admin",
+      "width": 1920,
+      "ok": true
+    },
+    {
+      "path": "/policies/terms-of-service",
+      "width": 1920,
+      "ok": true
+    },
+    {
+      "path": "/policies/terms-of-sale",
+      "width": 1920,
+      "ok": true
+    },
+    {
+      "path": "/policies/privacy",
+      "width": 1920,
+      "ok": true
+    },
+    {
+      "path": "/policies/refunds",
+      "width": 1920,
+      "ok": true
+    },
+    {
+      "path": "/policies/digital-delivery",
+      "width": 1920,
+      "ok": true
+    },
+    {
+      "path": "/policies/payment-security",
+      "width": 1920,
+      "ok": true
+    },
+    {
+      "path": "/policies/copyright-licensing",
+      "width": 1920,
+      "ok": true
+    },
+    {
+      "path": "/contact",
+      "width": 1920,
+      "ok": true
+    },
+    {
+      "path": "/withdraw",
+      "width": 1920,
+      "ok": true
+    },
+    {
+      "path": "/about",
+      "width": 1920,
+      "ok": true
+    },
+    {
+      "path": "/faq",
+      "width": 1920,
+      "ok": true
+    }
+  ],
+  "products": [
+    {
+      "path": "/books/the-indigo-ledger",
+      "title": "The Indigo Ledger",
+      "imagesDecoded": 8
+    },
+    {
+      "path": "/books/the-velvet-queue",
+      "title": "The Velvet Queue",
+      "imagesDecoded": 8
+    },
+    {
+      "path": "/books/postmarked-at-dusk",
+      "title": "Postmarked at Dusk",
+      "imagesDecoded": 8
+    },
+    {
+      "path": "/books/a-cabinet-of-alibis",
+      "title": "A Cabinet of Alibis",
+      "imagesDecoded": 8
+    },
+    {
+      "path": "/books/the-clockmakers-guests",
+      "title": "The Clockmaker's Guests",
+      "imagesDecoded": 8
+    },
+    {
+      "path": "/books/the-curators-last-case",
+      "title": "The Curator's Last Case",
+      "imagesDecoded": 8
+    },
+    {
+      "path": "/books/the-button-exchange",
+      "title": "The Button Exchange",
+      "imagesDecoded": 8
+    },
+    {
+      "path": "/books/ink-by-the-ounce",
+      "title": "Ink by the Ounce",
+      "imagesDecoded": 8
+    },
+    {
+      "path": "/books/night-market-arithmetic",
+      "title": "Night Market Arithmetic",
+      "imagesDecoded": 8
+    },
+    {
+      "path": "/books/the-orchard-auction",
+      "title": "The Orchard Auction",
+      "imagesDecoded": 8
+    },
+    {
+      "path": "/books/the-workshop-equation",
+      "title": "The Workshop Equation",
+      "imagesDecoded": 8
+    },
+    {
+      "path": "/books/a-port-of-many-trades",
+      "title": "A Port of Many Trades",
+      "imagesDecoded": 8
+    },
+    {
+      "path": "/books/a-tram-to-bellweather",
+      "title": "A Tram to Bellweather",
+      "imagesDecoded": 8
+    },
+    {
+      "path": "/books/islands-in-blue-ink",
+      "title": "Islands in Blue Ink",
+      "imagesDecoded": 8
+    },
+    {
+      "path": "/books/the-missing-milepost",
+      "title": "The Missing Milepost",
+      "imagesDecoded": 8
+    },
+    {
+      "path": "/books/the-sunday-timetable",
+      "title": "The Sunday Timetable",
+      "imagesDecoded": 8
+    },
+    {
+      "path": "/books/the-switchback-atlas",
+      "title": "The Switchback Atlas",
+      "imagesDecoded": 8
+    },
+    {
+      "path": "/books/the-last-ferry-home",
+      "title": "The Last Ferry Home",
+      "imagesDecoded": 8
+    },
+    {
+      "path": "/books/a-window-left-lit",
+      "title": "A Window Left Lit",
+      "imagesDecoded": 8
+    },
+    {
+      "path": "/books/letters-to-a-stranger",
+      "title": "Letters to a Stranger",
+      "imagesDecoded": 8
+    },
+    {
+      "path": "/books/the-shape-of-a-scene",
+      "title": "The Shape of a Scene",
+      "imagesDecoded": 8
+    },
+    {
+      "path": "/books/small-worlds-after-dark",
+      "title": "Small Worlds After Dark",
+      "imagesDecoded": 8
+    },
+    {
+      "path": "/books/a-chorus-of-strangers",
+      "title": "A Chorus of Strangers",
+      "imagesDecoded": 8
+    },
+    {
+      "path": "/books/the-architecture-of-suspense",
+      "title": "The Architecture of Suspense",
+      "imagesDecoded": 8
+    },
+    {
+      "path": "/books/a-quilt-of-squares",
+      "title": "A Quilt of Squares",
+      "imagesDecoded": 8
+    },
+    {
+      "path": "/books/the-mosaic-garden",
+      "title": "The Mosaic Garden",
+      "imagesDecoded": 8
+    },
+    {
+      "path": "/books/the-typesetters-cipher",
+      "title": "The Typesetter's Cipher",
+      "imagesDecoded": 8
+    },
+    {
+      "path": "/books/folding-the-horizon",
+      "title": "Folding the Horizon",
+      "imagesDecoded": 8
+    },
+    {
+      "path": "/books/the-pattern-observatory",
+      "title": "The Pattern Observatory",
+      "imagesDecoded": 8
+    },
+    {
+      "path": "/books/the-glass-labyrinth",
+      "title": "The Glass Labyrinth",
+      "imagesDecoded": 8
+    },
+    {
+      "path": "/books/the-case-desk",
+      "title": "The Case Desk",
+      "imagesDecoded": 7
+    },
+    {
+      "path": "/books/the-wayfinder-set",
+      "title": "The Wayfinder Set",
+      "imagesDecoded": 7
+    },
+    {
+      "path": "/books/the-story-studio",
+      "title": "The Story Studio",
+      "imagesDecoded": 7
+    },
+    {
+      "path": "/books/the-grand-puzzle-library",
+      "title": "The Grand Puzzle Library",
+      "imagesDecoded": 9
+    },
+    {
+      "path": "/books/the-independent-workshop",
+      "title": "The Independent Workshop",
+      "imagesDecoded": 9
+    }
+  ],
+  "covers": [
+    {
+      "sku": "RF-001",
+      "side": "front",
+      "png": true
+    },
+    {
+      "sku": "RF-001",
+      "side": "back",
+      "png": true
+    },
+    {
+      "sku": "RF-002",
+      "side": "front",
+      "png": true
+    },
+    {
+      "sku": "RF-002",
+      "side": "back",
+      "png": true
+    },
+    {
+      "sku": "RF-003",
+      "side": "front",
+      "png": true
+    },
+    {
+      "sku": "RF-003",
+      "side": "back",
+      "png": true
+    },
+    {
+      "sku": "RF-004",
+      "side": "front",
+      "png": true
+    },
+    {
+      "sku": "RF-004",
+      "side": "back",
+      "png": true
+    },
+    {
+      "sku": "RF-005",
+      "side": "front",
+      "png": true
+    },
+    {
+      "sku": "RF-005",
+      "side": "back",
+      "png": true
+    },
+    {
+      "sku": "RF-006",
+      "side": "front",
+      "png": true
+    },
+    {
+      "sku": "RF-006",
+      "side": "back",
+      "png": true
+    },
+    {
+      "sku": "RF-007",
+      "side": "front",
+      "png": true
+    },
+    {
+      "sku": "RF-007",
+      "side": "back",
+      "png": true
+    },
+    {
+      "sku": "RF-008",
+      "side": "front",
+      "png": true
+    },
+    {
+      "sku": "RF-008",
+      "side": "back",
+      "png": true
+    },
+    {
+      "sku": "RF-009",
+      "side": "front",
+      "png": true
+    },
+    {
+      "sku": "RF-009",
+      "side": "back",
+      "png": true
+    },
+    {
+      "sku": "RF-010",
+      "side": "front",
+      "png": true
+    },
+    {
+      "sku": "RF-010",
+      "side": "back",
+      "png": true
+    },
+    {
+      "sku": "RF-011",
+      "side": "front",
+      "png": true
+    },
+    {
+      "sku": "RF-011",
+      "side": "back",
+      "png": true
+    },
+    {
+      "sku": "RF-012",
+      "side": "front",
+      "png": true
+    },
+    {
+      "sku": "RF-012",
+      "side": "back",
+      "png": true
+    },
+    {
+      "sku": "RF-013",
+      "side": "front",
+      "png": true
+    },
+    {
+      "sku": "RF-013",
+      "side": "back",
+      "png": true
+    },
+    {
+      "sku": "RF-014",
+      "side": "front",
+      "png": true
+    },
+    {
+      "sku": "RF-014",
+      "side": "back",
+      "png": true
+    },
+    {
+      "sku": "RF-015",
+      "side": "front",
+      "png": true
+    },
+    {
+      "sku": "RF-015",
+      "side": "back",
+      "png": true
+    },
+    {
+      "sku": "RF-016",
+      "side": "front",
+      "png": true
+    },
+    {
+      "sku": "RF-016",
+      "side": "back",
+      "png": true
+    },
+    {
+      "sku": "RF-017",
+      "side": "front",
+      "png": true
+    },
+    {
+      "sku": "RF-017",
+      "side": "back",
+      "png": true
+    },
+    {
+      "sku": "RF-018",
+      "side": "front",
+      "png": true
+    },
+    {
+      "sku": "RF-018",
+      "side": "back",
+      "png": true
+    },
+    {
+      "sku": "RF-019",
+      "side": "front",
+      "png": true
+    },
+    {
+      "sku": "RF-019",
+      "side": "back",
+      "png": true
+    },
+    {
+      "sku": "RF-020",
+      "side": "front",
+      "png": true
+    },
+    {
+      "sku": "RF-020",
+      "side": "back",
+      "png": true
+    },
+    {
+      "sku": "RF-021",
+      "side": "front",
+      "png": true
+    },
+    {
+      "sku": "RF-021",
+      "side": "back",
+      "png": true
+    },
+    {
+      "sku": "RF-022",
+      "side": "front",
+      "png": true
+    },
+    {
+      "sku": "RF-022",
+      "side": "back",
+      "png": true
+    },
+    {
+      "sku": "RF-023",
+      "side": "front",
+      "png": true
+    },
+    {
+      "sku": "RF-023",
+      "side": "back",
+      "png": true
+    },
+    {
+      "sku": "RF-024",
+      "side": "front",
+      "png": true
+    },
+    {
+      "sku": "RF-024",
+      "side": "back",
+      "png": true
+    },
+    {
+      "sku": "RF-025",
+      "side": "front",
+      "png": true
+    },
+    {
+      "sku": "RF-025",
+      "side": "back",
+      "png": true
+    },
+    {
+      "sku": "RF-026",
+      "side": "front",
+      "png": true
+    },
+    {
+      "sku": "RF-026",
+      "side": "back",
+      "png": true
+    },
+    {
+      "sku": "RF-027",
+      "side": "front",
+      "png": true
+    },
+    {
+      "sku": "RF-027",
+      "side": "back",
+      "png": true
+    },
+    {
+      "sku": "RF-028",
+      "side": "front",
+      "png": true
+    },
+    {
+      "sku": "RF-028",
+      "side": "back",
+      "png": true
+    },
+    {
+      "sku": "RF-029",
+      "side": "front",
+      "png": true
+    },
+    {
+      "sku": "RF-029",
+      "side": "back",
+      "png": true
+    },
+    {
+      "sku": "RF-030",
+      "side": "front",
+      "png": true
+    },
+    {
+      "sku": "RF-030",
+      "side": "back",
+      "png": true
+    }
+  ],
+  "nonAdminRefused": true
+}

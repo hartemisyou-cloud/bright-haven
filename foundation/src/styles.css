@@ -1,0 +1,254 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-navy: var(--navy);
+  --color-teal: var(--teal);
+  --color-teal-soft: var(--teal-soft);
+  --color-fundraising-foreground: var(--fundraising-foreground);
+  --color-fundraising-fill: var(--fundraising-fill);
+  --color-fundraising-track: var(--fundraising-track);
+  --color-coral: var(--primary);
+  --color-highlight: var(--highlight);
+  --color-ink: var(--ink);
+  --color-sand: var(--sand);
+  --color-gold: oklch(0.641 0.200 36);
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces", ui-serif, Georgia, serif;
+  --shadow-soft: 0 1px 2px color-mix(in oklab, var(--navy) 5%, transparent), 0 10px 28px -16px color-mix(in oklab, var(--navy) 20%, transparent);
+  --shadow-lift: 0 2px 4px color-mix(in oklab, var(--navy) 5%, transparent), 0 22px 44px -24px color-mix(in oklab, var(--navy) 28%, transparent);
+  --shadow-most-donated: 0 4px 10px color-mix(in srgb, var(--primary) 45%, transparent);
+  --gradient-hero: linear-gradient(135deg, oklch(0.239 0.056 262) 0%, oklch(0.270 0.069 262) 55%, oklch(0.399 0.070 258) 100%);
+  --gradient-warm: linear-gradient(180deg, oklch(0.986 0.009 85) 0%, oklch(0.946 0.021 82) 100%);
+  --gradient-coral-glow: radial-gradient(60% 60% at 80% 20%, color-mix(in oklab, var(--primary) 35%, transparent) 0%, transparent 70%);
+}
+
+:root {
+  --radius: 0.75rem;
+  /* Warm paper canvas */
+  --background: oklch(0.986 0.009 85);      /* #FDFAF4 branco papel */
+  --foreground: oklch(0.239 0.056 262);     /* #101E39 azul-tinta */
+  --card: oklch(0.995 0.005 78);            /* #FFFDFA */
+  --card-foreground: oklch(0.239 0.056 262);
+  --popover: oklch(0.995 0.005 78);
+  --popover-foreground: oklch(0.239 0.056 262);
+
+  /* Detail / action — Laranja solar #EC5022 */
+  --primary: oklch(0.641 0.200 36);
+  --primary-foreground: oklch(0.995 0.005 78);
+  --primary-soft: oklch(0.95 0.035 55);
+
+  /* Textual highlights — Vermelho-telha #B42300 */
+  --highlight: oklch(0.499 0.184 33);
+
+  /* Main elements — Azul-marinho #132548 */
+  --secondary: oklch(0.270 0.069 262);
+  --secondary-foreground: oklch(0.986 0.009 85);
+  --navy: oklch(0.270 0.069 262);
+  --ink: oklch(0.239 0.056 262);            /* #101E39 */
+  --sand: oklch(0.930 0.025 83);            /* #F0E7D6 */
+
+  /* Supporting tone — Azul-ardósia #2F486D (legacy "teal" token) */
+  --teal: oklch(0.399 0.070 258);
+  --teal-soft: oklch(0.946 0.021 82);       /* #F4ECDE */
+  --fundraising-foreground: oklch(0.270 0.069 262);
+  --fundraising-fill: oklch(0.641 0.200 36);
+  --fundraising-track: oklch(0.930 0.025 83);
+
+  --muted: oklch(0.956 0.014 85);           /* #F5F0E6 */
+  --muted-foreground: oklch(0.451 0.040 261); /* #49566C */
+  --accent: oklch(0.946 0.021 82);          /* #F4ECDE */
+  --accent-foreground: oklch(0.270 0.069 262);
+
+  --success: oklch(0.399 0.070 258);
+  --success-foreground: oklch(0.995 0.005 78);
+
+  --destructive: oklch(0.499 0.184 33);     /* #B42300 */
+  --destructive-foreground: oklch(0.995 0.005 78);
+
+  --border: oklch(0.870 0.023 81);          /* #DCD3C4 */
+  --input: oklch(0.801 0.026 83);           /* #C6BDAC */
+  --ring: oklch(0.399 0.070 258);
+}
+
+.dark {
+  --background: oklch(0.239 0.056 262);
+  --foreground: oklch(0.986 0.009 85);
+  --card: oklch(0.270 0.069 262);
+  --card-foreground: oklch(0.986 0.009 85);
+  --popover: oklch(0.270 0.069 262);
+  --popover-foreground: oklch(0.986 0.009 85);
+  --primary: oklch(0.68 0.19 38);
+  --primary-foreground: oklch(0.239 0.056 262);
+  --primary-soft: oklch(0.34 0.08 36);
+  --highlight: oklch(0.72 0.17 38);
+  --secondary: oklch(0.399 0.070 258);
+  --secondary-foreground: oklch(0.986 0.009 85);
+  --navy: oklch(0.986 0.009 85);
+  --ink: oklch(0.986 0.009 85);
+  --sand: oklch(0.34 0.05 262);
+  --teal: oklch(0.80 0.05 258);
+  --teal-soft: oklch(0.32 0.06 262);
+  --fundraising-foreground: oklch(0.93 0.025 83);
+  --fundraising-fill: oklch(0.68 0.19 38);
+  --fundraising-track: oklch(0.34 0.05 262);
+  --muted: oklch(0.30 0.05 262);
+  --muted-foreground: oklch(0.80 0.025 83);
+  --accent: oklch(0.32 0.06 262);
+  --accent-foreground: oklch(0.946 0.021 82);
+  --success: oklch(0.80 0.05 258);
+  --success-foreground: oklch(0.239 0.056 262);
+  --destructive: oklch(0.62 0.19 33);
+  --destructive-foreground: oklch(0.986 0.009 85);
+  --border: oklch(1 0 0 / 14%);
+  --input: oklch(1 0 0 / 18%);
+  --ring: oklch(0.80 0.05 258);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    color: var(--navy);
+    letter-spacing: -0.015em;
+    font-weight: 500;
+    font-optical-sizing: auto;
+  }
+
+  /* Sitewide focus ring — teal, with offset */
+  :where(a, button, [role="button"], input, textarea, select, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@utility card-lift {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+  }
+}
+
+@utility bg-sunrise {
+  background-image: var(--gradient-hero);
+}
+
+@utility bg-warm {
+  background-image: var(--gradient-warm);
+}
+
+@utility bg-coral-glow {
+  background-image: var(--gradient-coral-glow);
+}
+
+@utility text-teal {
+  color: var(--teal);
+}
+
+@utility bg-teal {
+  background-color: var(--teal);
+}
+
+@utility bg-teal-soft {
+  background-color: var(--teal-soft);
+}
+
+@utility bg-navy {
+  background-color: var(--navy);
+}
+
+@utility text-coral {
+  color: var(--highlight);
+}
+
+/* Fully rounded primary CTA */
+@utility btn-pill {
+  border-radius: 9999px;
+}
+
+/* Pulsing attention border around the floating donate bar */
+@keyframes attention-border-pulse {
+  0%, 100% {
+    box-shadow:
+      0 0 0 0 color-mix(in oklab, var(--primary) 55%, transparent),
+      0 0 0 0 color-mix(in oklab, var(--teal) 45%, transparent);
+    border-color: color-mix(in oklab, var(--primary) 70%, transparent);
+  }
+  50% {
+    box-shadow:
+      0 0 0 6px color-mix(in oklab, var(--primary) 0%, transparent),
+      0 0 0 12px color-mix(in oklab, var(--teal) 0%, transparent);
+    border-color: color-mix(in oklab, var(--teal) 80%, transparent);
+  }
+}
+@utility attention-pulse {
+  border-width: 2px;
+  border-style: solid;
+  animation: attention-border-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes most-donated-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: var(--shadow-most-donated);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--primary) 60%, transparent);
+  }
+}
+@utility animate-most-donated {
+  animation: most-donated-pulse 1.8s ease-in-out infinite;
+}

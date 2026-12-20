@@ -1,0 +1,10 @@
+# Lilly campaign source
+
+- Source: https://www.freeheartsfoundation.org/campaigns/please-donate-for-lillys-treatment
+- Read November 3, 2026. English title: “Please help Lilly fight skin cancer”. Story transcribed from the public appeal; medical claims are source statements, not independently verified.
+- Source displayed $1,450 raised, $23,000 goal and 27 donors. Owner subsequently requested **USD 1,930 raised**; the goal and donor count retain the source snapshot. These are displayed progress, not new transactions.
+- Cover/gallery: https://www.freeheartsfoundation.org/images/lilly-1.jpg, imported as `src/assets/lilly-cover.jpg.asset.json` and resolved against the existing published Lovable host.
+- Organizer: Louise Obrian, United States; beneficiary: Lilly, Daughter. Source reuses Lilly's photo as the organizer avatar; this import uses the neutral Heart United symbol rather than misidentifying Lilly as Louise.
+- At the owner's request, imported the six source-displayed donation rows: Anonymous $50; Hannah Whitfield $25 ("Stay strong, Lilly."); Marcus Bell $100; Anonymous $20; Grace Donovan $75 ("Praying for your healing."); Elena Ruiz $30. The supplied screenshot confirms the first five; the sixth appears on the source page. These are source-displayed records, not independently verified transactions on this site. Absolute dates are unavailable, so date labels are blank rather than copying relative labels that would perpetually imply recent activity.
+- Source updates predate its displayed creation date; updates, membership dates and creation date are omitted rather than carrying inconsistent chronology. No deadline or verification is invented.
+- Added after legacy enrichment and prioritized on the homepage. Existing checkout, presets, tracking and integrations remain unchanged. Not published.

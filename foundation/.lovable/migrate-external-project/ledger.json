@@ -1,0 +1,10 @@
+[
+{"capability":"code","source":"TanStack Start app (pages, campaigns, blog, donation flow)","outcome":"migrate","status":"done","next_action":"none"},
+{"capability":"schema/records/auth","source":"none detected","outcome":"not applicable","status":"verified","next_action":"none"},
+{"capability":"assets","source":"public/ + CDN asset pointers","outcome":"migrate","status":"done","next_action":"none"},
+{"capability":"stripe checkout + webhook","source":"STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET","outcome":"preserve","status":"pending","next_action":"add secrets"},
+{"capability":"hub attribution","source":"HUB_ATTRIBUTION_URL, HUB_ATTRIBUTION_SECRET","outcome":"preserve","status":"pending","next_action":"add secrets"},
+{"capability":"meta pixel/CAPI","source":"META_PIXEL_ID, META_CAPI_ACCESS_TOKEN","outcome":"preserve","status":"pending","next_action":"add secrets"},
+{"capability":"translate (AI)","source":"LOVABLE_API_KEY","outcome":"preserve","status":"pending","next_action":"verify key present"},
+{"capability":"cutover","source":"Stripe webhook URL","outcome":"pending","status":"pending","next_action":"point Stripe webhook to new published URL"}
+]
