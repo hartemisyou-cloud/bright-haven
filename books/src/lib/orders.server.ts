@@ -8,6 +8,7 @@ import { statusesBefore, type OrderStatus } from "./payment-rules";
 import { eligibleCountries, fillTokens } from "./site";
 import { SETTINGS_COLUMNS, toSettings } from "./site.server";
 import { createStripeApi } from "./stripe-api";
+import { drainTrackingOutbox } from "./tracking.server";
 import type { EventLog, OrderRef, StripeEvent } from "./webhook";
 
 async function settings() {
@@ -167,6 +168,11 @@ export async function reconcile(orderId: string): Promise<ReconcileOutcome> {
     await processEmailQueue();
   } catch (e) {
     console.error(`[email] queue run failed: ${e instanceof Error ? e.message : "unknown"}`);
+  }
+  try {
+    await drainTrackingOutbox();
+  } catch (e) {
+    console.error(`[tracking] outbox drain failed: ${e instanceof Error ? e.message : "unknown"}`);
   }
   return outcome;
 }

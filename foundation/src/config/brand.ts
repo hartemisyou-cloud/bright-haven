@@ -1,7 +1,7 @@
 // Centralized brand configuration. Swap logo/name/colors here later.
 export const brand = {
-  name: "Bight Haven Foundation",
-  shortName: "Bight Haven",
+  name: "Bright Haven Foundation",
+  shortName: "Bright Haven",
   tagline: "Someone is waiting. Your donation can't.",
   mission:
     "We refuse to let families face the impossible alone. Read campaign stories and contact us with questions. Secure checkout · SSL encrypted.",

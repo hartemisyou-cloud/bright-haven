@@ -21,9 +21,9 @@ export const Route = createFileRoute("/contact")({
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "Contact Us — Bight Haven Foundation" },
-      { name: "description", content: "Get in touch with Bight Haven Foundation. Support, partnerships, campaign questions, and press inquiries welcome." },
-      { property: "og:title", content: "Contact Us — Bight Haven Foundation" },
+      { title: "Contact Us — Bright Haven Foundation" },
+      { name: "description", content: "Get in touch with Bright Haven Foundation. Support, partnerships, campaign questions, and press inquiries welcome." },
+      { property: "og:title", content: "Contact Us — Bright Haven Foundation" },
       { property: "og:description", content: "Contact us with questions about campaigns or donations." },
     ],
   }),

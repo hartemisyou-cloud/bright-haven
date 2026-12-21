@@ -16,9 +16,9 @@ export const Route = createFileRoute("/donation/cancelled")({
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "Donation cancelled — Bight Haven Foundation" },
-      { name: "description", content: "Your donation was not completed. Return to your Bight Haven Foundation campaign." },
-      { property: "og:title", content: "Donation cancelled — Bight Haven Foundation" },
+      { title: "Donation cancelled — Bright Haven Foundation" },
+      { name: "description", content: "Your donation was not completed. Return to your Bright Haven Foundation campaign." },
+      { property: "og:title", content: "Donation cancelled — Bright Haven Foundation" },
       { property: "og:description", content: "Your donation was not completed." },
       { name: "robots", content: "noindex" },
     ],

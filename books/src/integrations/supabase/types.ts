@@ -580,6 +580,7 @@ export type Database = {
           billing_country: string | null
           capture_claimed_at: string | null
           card_country: string | null
+          channel: string
           checkout_context: NonNullable<Json>
           checkout_expires_at: string | null
           checkout_url: string | null
@@ -603,6 +604,9 @@ export type Database = {
           status: string
           stripe_payment_intent_id: string | null
           stripe_session_id: string | null
+          terms_accepted_at: string | null
+          terms_snapshot_hash: string | null
+          terms_version: string | null
           title_first_downloads: NonNullable<Json>
           total_cents: number
           updated_at: string
@@ -613,6 +617,7 @@ export type Database = {
           billing_country?: string | null
           capture_claimed_at?: string | null
           card_country?: string | null
+          channel?: string
           checkout_context?: NonNullable<Json>
           checkout_expires_at?: string | null
           checkout_url?: string | null
@@ -636,6 +641,9 @@ export type Database = {
           status?: string
           stripe_payment_intent_id?: string | null
           stripe_session_id?: string | null
+          terms_accepted_at?: string | null
+          terms_snapshot_hash?: string | null
+          terms_version?: string | null
           title_first_downloads?: NonNullable<Json>
           total_cents: number
           updated_at?: string
@@ -645,6 +653,7 @@ export type Database = {
           billing_country?: string | null
           capture_claimed_at?: string | null
           card_country?: string | null
+          channel?: string
           checkout_context?: NonNullable<Json>
           checkout_expires_at?: string | null
           checkout_url?: string | null
@@ -668,6 +677,9 @@ export type Database = {
           status?: string
           stripe_payment_intent_id?: string | null
           stripe_session_id?: string | null
+          terms_accepted_at?: string | null
+          terms_snapshot_hash?: string | null
+          terms_version?: string | null
           title_first_downloads?: NonNullable<Json>
           total_cents?: number
           updated_at?: string
@@ -1090,6 +1102,43 @@ export type Database = {
       consume_external_checkout_rate: {
         Args: { _limit: number; _rate_key: string; _window_seconds: number }
         Returns: boolean
+      }
+      create_campaign_order: {
+        Args: {
+          p_attribution: Json
+          p_billing_country: string
+          p_buyer_id: string
+          p_buyer_ip_hash: string
+          p_buyer_ua_hash: string
+          p_campaign_slug: string
+          p_campaign_title: string
+          p_card_country: string
+          p_checkout_context: Json
+          p_client_ip: string
+          p_client_user_agent: string
+          p_consent: Json
+          p_country: string
+          p_email: string
+          p_idempotency_key: string
+          p_marketing_consent: Json
+          p_order_id: string
+          p_public_token: string
+          p_source_origin: string
+          p_terms_accepted_at: string
+          p_terms_snapshot_hash: string
+          p_terms_version: string
+          p_ticket_cents: number
+        }
+        Returns: {
+          order: Database["public"]["Tables"]["orders"]["Row"]
+          replayed: boolean
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "orders"
+          isOneToOne: false
+          isSetofReturn: true
+        }
       }
       create_order: {
         Args: {

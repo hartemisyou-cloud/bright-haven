@@ -66,3 +66,33 @@ export const PROBLEM_TEXT: Record<PaymentProblem | EmailProblem, string> = {
   resend_key_missing: "No Resend API key is set (RESEND_API_KEY).",
   email_from_missing: "No sender address is set (EMAIL_FROM).",
 };
+
+export function centralCheckoutKey(): string | null {
+  const key = process.env["CENTRAL_CHECKOUT_KEY"] || "";
+  return key.length >= 32 ? key : null;
+}
+
+export function publicStoreUrl(): string | null {
+  const raw = (process.env["PUBLIC_STORE_URL"] || "").replace(/\/+$/, "");
+  return /^https:\/\/[^/\s]+$/.test(raw) ? raw : null;
+}
+
+export function trackingConfig(): {
+  ok: boolean;
+  problems: string[];
+  metaPixelId: string | null;
+  metaCapiToken: string | null;
+  utmifyToken: string | null;
+  hashSecret: string | null;
+} {
+  const metaPixelId = process.env["META_PIXEL_ID"] || null;
+  const metaCapiToken = process.env["META_CAPI_TOKEN"] || null;
+  const utmifyToken = process.env["UTMIFY_API_TOKEN"] || null;
+  const hashSecret = process.env["TRACKING_HASH_SECRET"] || null;
+  const problems: string[] = [];
+  if (!metaPixelId || !/^\d{10,20}$/.test(metaPixelId)) problems.push("meta_pixel_id");
+  if (!metaCapiToken) problems.push("meta_capi_token");
+  if (!utmifyToken) problems.push("utmify_token");
+  if (!hashSecret || hashSecret.length < 32) problems.push("tracking_hash_secret");
+  return { ok: problems.length === 0, problems, metaPixelId, metaCapiToken, utmifyToken, hashSecret };
+}

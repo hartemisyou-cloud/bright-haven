@@ -76,7 +76,7 @@ export const Route = createFileRoute("/campaigns/$id")({
     links: loaderData ? [{ rel: "canonical", href: `${brand.domain}/campaigns/${loaderData.id}` }] : [],
     meta: loaderData
       ? [
-          { title: `${loaderData.title} — Bight Haven Foundation` },
+          { title: `${loaderData.title} — Bright Haven Foundation` },
           { name: "description", content: loaderData.excerpt },
           { property: "og:title", content: loaderData.title },
           { property: "og:description", content: loaderData.excerpt },
@@ -86,7 +86,7 @@ export const Route = createFileRoute("/campaigns/$id")({
           ...campaignSocialImage(loaderData.coverImage),
           ...campaignSocialImage(loaderData.coverImage).map((m) => ({ name: "twitter:image", content: m.content })),
         ]
-      : [{ title: "Campaign — Bight Haven Foundation" }, { name: "robots", content: "noindex" }],
+      : [{ title: "Campaign — Bright Haven Foundation" }, { name: "robots", content: "noindex" }],
   }),
   errorComponent: ({ reset }) => (
     <SiteLayout>

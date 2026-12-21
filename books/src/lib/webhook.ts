@@ -16,6 +16,7 @@ export const HANDLED_EVENTS = [
   "refund.updated",
   "refund.failed",
   "charge.dispute.created",
+  "charge.dispute.closed",
 ] as const;
 
 export type StripeEvent = {
@@ -104,7 +105,7 @@ export async function handleStripeWebhook(rawBody: string, signature: string | n
     return { status: 200, body: "ignored: no matching order" };
   }
   try {
-    if (event.type === "charge.dispute.created" && ref.objectId) await deps.noteDispute(orderId, ref.objectId);
+    if ((event.type === "charge.dispute.created" || event.type === "charge.dispute.closed") && ref.objectId) await deps.noteDispute(orderId, ref.objectId);
     const outcome = await deps.reconcile(orderId);
     await deps.log.finish(event.id, "processed", null);
     return { status: 200, body: `ok: ${outcome}` };

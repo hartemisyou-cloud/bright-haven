@@ -40,6 +40,9 @@ import { Route as AuthenticatedAdminSupportRouteImport } from './routes/_authent
 import { Route as AuthenticatedAdminSystemRouteImport } from './routes/_authenticated/admin/system'
 import { Route as AuthenticatedOrdersOrderNumberRouteImport } from './routes/_authenticated/orders.$orderNumber'
 import { Route as ApiDownloadsTokenRouteImport } from './routes/api/downloads.$token'
+import { Route as CheckoutAfterTokenRouteImport } from './routes/checkout.after.$token'
+import { Route as CheckoutReceiptTokenRouteImport } from './routes/checkout.receipt.$token'
+import { Route as ApiPublicCheckoutStartRouteImport } from './routes/api/public/checkout/start'
 import { Route as ApiPublicJobsEmailQueueRouteImport } from './routes/api/public/jobs.email-queue'
 import { Route as ApiPublicStripeWebhookRouteImport } from './routes/api/public/stripe.webhook'
 import { Route as ApiPublicCoversSkuSideRouteImport } from './routes/api/public/covers.$sku.$side'
@@ -206,6 +209,21 @@ const ApiDownloadsTokenRoute = ApiDownloadsTokenRouteImport.update({
   path: '/api/downloads/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CheckoutAfterTokenRoute = CheckoutAfterTokenRouteImport.update({
+  id: '/checkout/after/$token',
+  path: '/checkout/after/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckoutReceiptTokenRoute = CheckoutReceiptTokenRouteImport.update({
+  id: '/checkout/receipt/$token',
+  path: '/checkout/receipt/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicCheckoutStartRoute = ApiPublicCheckoutStartRouteImport.update({
+  id: '/api/public/checkout/start',
+  path: '/api/public/checkout/start',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicJobsEmailQueueRoute = ApiPublicJobsEmailQueueRouteImport.update({
   id: '/api/public/jobs/email-queue',
   path: '/api/public/jobs/email-queue',
@@ -252,7 +270,10 @@ export interface FileRoutesByFullPath {
   '/admin/system': typeof AuthenticatedAdminSystemRoute
   '/orders/$orderNumber': typeof AuthenticatedOrdersOrderNumberRoute
   '/api/downloads/$token': typeof ApiDownloadsTokenRoute
+  '/checkout/after/$token': typeof CheckoutAfterTokenRoute
+  '/checkout/receipt/$token': typeof CheckoutReceiptTokenRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
+  '/api/public/checkout/start': typeof ApiPublicCheckoutStartRoute
   '/api/public/jobs/email-queue': typeof ApiPublicJobsEmailQueueRoute
   '/api/public/stripe/webhook': typeof ApiPublicStripeWebhookRoute
   '/api/public/covers/$sku/$side': typeof ApiPublicCoversSkuSideRoute
@@ -286,7 +307,10 @@ export interface FileRoutesByTo {
   '/admin/system': typeof AuthenticatedAdminSystemRoute
   '/orders/$orderNumber': typeof AuthenticatedOrdersOrderNumberRoute
   '/api/downloads/$token': typeof ApiDownloadsTokenRoute
+  '/checkout/after/$token': typeof CheckoutAfterTokenRoute
+  '/checkout/receipt/$token': typeof CheckoutReceiptTokenRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
+  '/api/public/checkout/start': typeof ApiPublicCheckoutStartRoute
   '/api/public/jobs/email-queue': typeof ApiPublicJobsEmailQueueRoute
   '/api/public/stripe/webhook': typeof ApiPublicStripeWebhookRoute
   '/api/public/covers/$sku/$side': typeof ApiPublicCoversSkuSideRoute
@@ -323,7 +347,10 @@ export interface FileRoutesById {
   '/_authenticated/admin/system': typeof AuthenticatedAdminSystemRoute
   '/_authenticated/orders/$orderNumber': typeof AuthenticatedOrdersOrderNumberRoute
   '/api/downloads/$token': typeof ApiDownloadsTokenRoute
+  '/checkout/after/$token': typeof CheckoutAfterTokenRoute
+  '/checkout/receipt/$token': typeof CheckoutReceiptTokenRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
+  '/api/public/checkout/start': typeof ApiPublicCheckoutStartRoute
   '/api/public/jobs/email-queue': typeof ApiPublicJobsEmailQueueRoute
   '/api/public/stripe/webhook': typeof ApiPublicStripeWebhookRoute
   '/api/public/covers/$sku/$side': typeof ApiPublicCoversSkuSideRoute
@@ -360,7 +387,10 @@ export interface FileRouteTypes {
     | '/admin/system'
     | '/orders/$orderNumber'
     | '/api/downloads/$token'
+    | '/checkout/after/$token'
+    | '/checkout/receipt/$token'
     | '/admin/'
+    | '/api/public/checkout/start'
     | '/api/public/jobs/email-queue'
     | '/api/public/stripe/webhook'
     | '/api/public/covers/$sku/$side'
@@ -394,7 +424,10 @@ export interface FileRouteTypes {
     | '/admin/system'
     | '/orders/$orderNumber'
     | '/api/downloads/$token'
+    | '/checkout/after/$token'
+    | '/checkout/receipt/$token'
     | '/admin'
+    | '/api/public/checkout/start'
     | '/api/public/jobs/email-queue'
     | '/api/public/stripe/webhook'
     | '/api/public/covers/$sku/$side'
@@ -430,7 +463,10 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/system'
     | '/_authenticated/orders/$orderNumber'
     | '/api/downloads/$token'
+    | '/checkout/after/$token'
+    | '/checkout/receipt/$token'
     | '/_authenticated/admin/'
+    | '/api/public/checkout/start'
     | '/api/public/jobs/email-queue'
     | '/api/public/stripe/webhook'
     | '/api/public/covers/$sku/$side'
@@ -455,6 +491,9 @@ export interface RootRouteChildren {
   PoliciesSlugRoute: typeof PoliciesSlugRoute
   BooksIndexRoute: typeof BooksIndexRoute
   ApiDownloadsTokenRoute: typeof ApiDownloadsTokenRoute
+  CheckoutAfterTokenRoute: typeof CheckoutAfterTokenRoute
+  CheckoutReceiptTokenRoute: typeof CheckoutReceiptTokenRoute
+  ApiPublicCheckoutStartRoute: typeof ApiPublicCheckoutStartRoute
   ApiPublicJobsEmailQueueRoute: typeof ApiPublicJobsEmailQueueRoute
   ApiPublicStripeWebhookRoute: typeof ApiPublicStripeWebhookRoute
   ApiPublicCoversSkuSideRoute: typeof ApiPublicCoversSkuSideRoute
@@ -679,6 +718,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiDownloadsTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/checkout/after/$token': {
+      id: '/checkout/after/$token'
+      path: '/checkout/after/$token'
+      fullPath: '/checkout/after/$token'
+      preLoaderRoute: typeof CheckoutAfterTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkout/receipt/$token': {
+      id: '/checkout/receipt/$token'
+      path: '/checkout/receipt/$token'
+      fullPath: '/checkout/receipt/$token'
+      preLoaderRoute: typeof CheckoutReceiptTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/checkout/start': {
+      id: '/api/public/checkout/start'
+      path: '/api/public/checkout/start'
+      fullPath: '/api/public/checkout/start'
+      preLoaderRoute: typeof ApiPublicCheckoutStartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/jobs/email-queue': {
       id: '/api/public/jobs/email-queue'
       path: '/api/public/jobs/email-queue'
@@ -769,6 +829,9 @@ const rootRouteChildren: RootRouteChildren = {
   PoliciesSlugRoute: PoliciesSlugRoute,
   BooksIndexRoute: BooksIndexRoute,
   ApiDownloadsTokenRoute: ApiDownloadsTokenRoute,
+  CheckoutAfterTokenRoute: CheckoutAfterTokenRoute,
+  CheckoutReceiptTokenRoute: CheckoutReceiptTokenRoute,
+  ApiPublicCheckoutStartRoute: ApiPublicCheckoutStartRoute,
   ApiPublicJobsEmailQueueRoute: ApiPublicJobsEmailQueueRoute,
   ApiPublicStripeWebhookRoute: ApiPublicStripeWebhookRoute,
   ApiPublicCoversSkuSideRoute: ApiPublicCoversSkuSideRoute,

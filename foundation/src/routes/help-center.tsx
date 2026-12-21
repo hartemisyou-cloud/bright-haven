@@ -17,9 +17,9 @@ export const Route = createFileRoute("/help-center")({
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "Help Center — Bight Haven Foundation" },
-      { name: "description", content: "Answers to common questions about starting a campaign, donating, and keeping your account safe on Bight Haven Foundation." },
-      { property: "og:title", content: "Help Center — Bight Haven Foundation" },
+      { title: "Help Center — Bright Haven Foundation" },
+      { name: "description", content: "Answers to common questions about starting a campaign, donating, and keeping your account safe on Bright Haven Foundation." },
+      { property: "og:title", content: "Help Center — Bright Haven Foundation" },
       { property: "og:description", content: "FAQs about campaigns, donations, and account security." },
     ],
   }),

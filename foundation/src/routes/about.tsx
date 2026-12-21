@@ -16,10 +16,10 @@ export const Route = createFileRoute("/about")({
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "About Us — Bight Haven Foundation" },
-      { name: "description", content: "Learn about Bight Haven Foundation and its mission to connect people seeking help with supporters." },
-      { property: "og:title", content: "About Us — Bight Haven Foundation" },
-      { property: "og:description", content: "We refuse to let families face the impossible alone. Meet the people behind Bight Haven Foundation." },
+      { title: "About Us — Bright Haven Foundation" },
+      { name: "description", content: "Learn about Bright Haven Foundation and its mission to connect people seeking help with supporters." },
+      { property: "og:title", content: "About Us — Bright Haven Foundation" },
+      { property: "og:description", content: "We refuse to let families face the impossible alone. Meet the people behind Bright Haven Foundation." },
     ],
   }),
   component: AboutPage,
@@ -39,12 +39,12 @@ function AboutPage() {
     <SiteLayout>
       <section className="bg-warm py-20">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
-          <span className="text-xs font-semibold uppercase tracking-widest text-highlight">About Bight Haven Foundation</span>
+          <span className="text-xs font-semibold uppercase tracking-widest text-highlight">About Bright Haven Foundation</span>
           <h1 className="mt-4 text-4xl font-bold text-navy sm:text-5xl">
             We refuse to let families face the impossible alone.
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground">
-            Bight Haven Foundation exists for one reason: to make sure that when life breaks a family, strangers become their lifeline — fast, safely, and without shame.
+            Bright Haven Foundation exists for one reason: to make sure that when life breaks a family, strangers become their lifeline — fast, safely, and without shame.
           </p>
         </div>
       </section>

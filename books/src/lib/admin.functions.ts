@@ -131,11 +131,18 @@ export const adminSystemAction = createServerFn({ method: "POST" })
         z.object({ action: z.literal("run_queue") }),
         z.object({ action: z.literal("retry_email"), id: uuid }),
         z.object({ action: z.literal("reprocess_event"), id: z.string().regex(/^evt_[A-Za-z0-9_]{1,80}$/) }),
+        z.object({ action: z.literal("send_tracking") }),
       ])
       .parse(d),
   )
   .handler(({ data }) =>
-    data.action === "run_queue" ? admin.runQueue() : data.action === "retry_email" ? admin.retryEmail(data.id) : admin.reprocessEvent(data.id),
+    data.action === "run_queue"
+      ? admin.runQueue()
+      : data.action === "retry_email"
+        ? admin.retryEmail(data.id)
+        : data.action === "send_tracking"
+          ? admin.sendTracking()
+          : admin.reprocessEvent(data.id),
   );
 
 export const adminSaveCategory = createServerFn({ method: "POST" })

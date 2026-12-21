@@ -111,7 +111,7 @@ const en = {
   topGiverTitle: "Your selected contribution.",
   topGiverBody: "This is the level of help that keeps treatment going instead of stopping.",
   finalPush: "If everyone waits for someone else to give, nobody gives. Please don't wait.",
-  guaranteeTitle: "Protected by Bight Haven Foundation",
+  guaranteeTitle: "Protected by Bright Haven Foundation",
   guaranteeBody: refundPolicy.notice,
 };
 
@@ -221,7 +221,7 @@ const es: CampaignCopy = {
   topGiverTitle: "Tu contribución seleccionada.",
   topGiverBody: "Este es el nivel de ayuda que mantiene el tratamiento en marcha en lugar de detenerlo.",
   finalPush: "Si todos esperan que otro done, nadie dona. Por favor, no esperes.",
-  guaranteeTitle: "Protegido por Bight Haven Foundation",
+  guaranteeTitle: "Protegido por Bright Haven Foundation",
   guaranteeBody: en.guaranteeBody,
 } as CampaignCopy;
 

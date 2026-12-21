@@ -14,12 +14,12 @@ function System() {
   const qc = useQueryClient();
   const q = useQuery({ queryKey: ["admin", "system"], queryFn: () => load() });
   const m = useMutation({
-    mutationFn: (input: { action: "run_queue" } | { action: "retry_email"; id: string } | { action: "reprocess_event"; id: string }) =>
+    mutationFn: (input: { action: "run_queue" } | { action: "retry_email"; id: string } | { action: "reprocess_event"; id: string } | { action: "send_tracking" }) =>
       act({ data: input }),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["admin"] }),
   });
   return (
-    <AdminPage title="Emails & events" intro="The email outbox and the log of payment events. An email is marked sent only when the email service accepted it; a failed event can be processed again.">
+    <AdminPage title="Emails, events & tracking" intro="The email outbox, the log of payment events, and Meta/Utmify tracking diagnostics. A purchase is visible in Meta only when fbc and fbp are present.">
       <Notice result={m.data} error={m.isError} />
       <Loading state={q} />
       {q.data && (
@@ -109,6 +109,99 @@ function System() {
                           </button>
                         )}
                       </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </TableWrap>
+            )}
+          </Section>
+          <Section
+            title="Tracking diagnostics"
+            aside={
+              <Button size="sm" variant="outline" className="shadow-none" disabled={m.isPending} onClick={() => m.mutate({ action: "send_tracking" })}>
+                Send pending tracking now
+              </Button>
+            }
+          >
+            {q.data.trackingConfig && (
+              <p className="mb-3 text-sm">
+                {q.data.trackingConfig.ok ? (
+                  <Pill tone="good">Meta + Utmify configured</Pill>
+                ) : (
+                  <>
+                    <Pill tone="bad">Tracking config incomplete</Pill>{" "}
+                    <span className="text-muted-foreground">Missing: {q.data.trackingConfig.problems.join(", ") || "—"}</span>
+                  </>
+                )}{" "}
+                {q.data.trackingConfig.metaPixelId && <span className="font-mono text-xs text-muted-foreground">Pixel {q.data.trackingConfig.metaPixelId}</span>}
+              </p>
+            )}
+            {(q.data.tracking ?? []).length === 0 ? (
+              <p className="text-sm text-muted-foreground">No tracking rows yet. A paid campaign order creates one row per provider.</p>
+            ) : (
+              <TableWrap label="Tracking outbox">
+                <thead>
+                  <tr>
+                    <th>Provider</th>
+                    <th>Event</th>
+                    <th>Status</th>
+                    <th>Attempts</th>
+                    <th>Created</th>
+                    <th>Sent</th>
+                    <th>Next attempt</th>
+                    <th>Last error</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {q.data.tracking.map((t) => (
+                    <tr key={t.id}>
+                      <td>{t.provider}</td>
+                      <td>{t.event_kind}</td>
+                      <td>
+                        <Pill tone={t.status === "sent" ? "good" : t.status === "failed" ? "bad" : t.status === "blocked" ? "bad" : "wait"}>{t.status}</Pill>
+                      </td>
+                      <td>{t.attempts}</td>
+                      <td>{when(t.created_at)}</td>
+                      <td>{when(t.sent_at)}</td>
+                      <td>{when(t.next_attempt_at)}</td>
+                      <td className="max-w-xs text-destructive">{t.last_error}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </TableWrap>
+            )}
+            <h3 className="mt-6 text-sm font-semibold">Latest campaign purchases</h3>
+            {(q.data.trackingPurchases ?? []).length === 0 ? (
+              <p className="text-sm text-muted-foreground">No campaign purchases recorded yet.</p>
+            ) : (
+              <TableWrap label="Latest campaign purchases">
+                <thead>
+                  <tr>
+                    <th>Order</th>
+                    <th>SKU</th>
+                    <th>Campaign</th>
+                    <th>fbc</th>
+                    <th>fbp</th>
+                    <th>fbclid</th>
+                    <th>utm_campaign alias</th>
+                    <th>Stripe session</th>
+                    <th>Paid</th>
+                    <th>Created</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {q.data.trackingPurchases.map((r) => (
+                    <tr key={r.id}>
+                      <td className="font-mono text-xs">{r.order_id.slice(0, 8)}…</td>
+                      <td>{r.ebook_sku}</td>
+                      <td>{r.campaign_slug}</td>
+                      <td>{r.hasFbc ? <Pill tone="good">yes</Pill> : <Pill tone="bad">missing</Pill>}</td>
+                      <td>{r.hasFbp ? <Pill tone="good">yes</Pill> : <Pill tone="bad">missing</Pill>}</td>
+                      <td>{r.hasFbclid ? <Pill tone="good">yes</Pill> : <Pill tone="wait">no</Pill>}</td>
+                      <td className="max-w-xs">{r.utmCampaignAlias}</td>
+                      <td className="font-mono text-xs">{r.stripe_session_id ?? "—"}</td>
+                      <td>{when(r.paid_at)}</td>
+                      <td>{when(r.created_at)}</td>
                     </tr>
                   ))}
                 </tbody>

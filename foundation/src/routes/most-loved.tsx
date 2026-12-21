@@ -10,10 +10,10 @@ export const Route = createFileRoute("/most-loved")({
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "Most Loved Campaigns — Bight Haven Foundation" },
+      { title: "Most Loved Campaigns — Bright Haven Foundation" },
       { name: "description", content: "Explore campaign stories seeking support." },
-      { property: "og:title", content: "Most Loved Campaigns — Bight Haven Foundation" },
-      { property: "og:description", content: "Explore campaigns on Bight Haven Foundation." },
+      { property: "og:title", content: "Most Loved Campaigns — Bright Haven Foundation" },
+      { property: "og:description", content: "Explore campaigns on Bright Haven Foundation." },
     ],
   }),
   component: MostLoved,

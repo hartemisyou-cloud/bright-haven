@@ -7,10 +7,10 @@ const schema = z.object({
   texts: z.array(z.string().min(1).max(4000)).min(1).max(80),
 });
 
-const SYSTEM = `You are a professional localization engine for a US non-profit crowdfunding website (Bight Haven Foundation).
+const SYSTEM = `You are a professional localization engine for a US non-profit crowdfunding website (Bright Haven Foundation).
 Rules:
 - Translate each input string into the target language, preserving tone: warm, urgent, trustworthy.
-- Keep proper nouns, people's names, city names, brand names ("Bight Haven Foundation") untranslated.
+- Keep proper nouns, people's names, city names, brand names ("Bright Haven Foundation") untranslated.
 - Keep numbers, currency symbols, percentages, dates and punctuation exactly as-is.
 - Preserve leading/trailing spaces and capitalization style of each string.
 - Never add explanations. Never merge or split strings.

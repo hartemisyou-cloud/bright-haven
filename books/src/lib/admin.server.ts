@@ -1,9 +1,10 @@
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { SUBJECTS } from "./catalog";
-import { emailConfig, paymentConfig, PROBLEM_TEXT } from "./config.server";
+import { emailConfig, paymentConfig, trackingConfig, PROBLEM_TEXT } from "./config.server";
 import { processEmailQueue } from "./email.server";
 import { allowedPrices, slugify, validateBookFile } from "./file-rules";
 import { queueOrderConfirmation, reconcile } from "./orders.server";
+import { drainTrackingOutbox } from "./tracking.server";
 import { BLOCKED_COUNTRIES, PHONE_PATTERN } from "./site";
 import { createStripeApi, StripeError } from "./stripe-api";
 import { HANDLED_EVENTS } from "./webhook";
@@ -432,7 +433,7 @@ export async function saveSettings(adminId: string, s: SettingsInput): Promise<A
 
 // ---------- system ----------
 export async function listSystem() {
-  const [emails, events] = await Promise.all([
+  const [emails, events, trackingRows, purchases] = await Promise.all([
     supabaseAdmin
       .from("email_outbox")
       .select("id,kind,to_email,subject,status,attempts,last_error,created_at,sent_at,next_attempt_at")
@@ -443,9 +444,65 @@ export async function listSystem() {
       .select("event_id,type,livemode,status,attempts,last_error,received_at,order_id")
       .order("received_at", { ascending: false })
       .limit(100),
+    supabaseAdmin
+      .from("tracking_outbox")
+      .select("id,external_purchase_id,provider,event_kind,status,attempts,last_error,stable_event_id,created_at,sent_at,next_attempt_at")
+      .order("created_at", { ascending: false })
+      .limit(100),
+    supabaseAdmin
+      .from("external_purchases")
+      .select("id,order_id,public_token,source_origin,campaign_slug,ebook_sku,attribution,created_at")
+      .order("created_at", { ascending: false })
+      .limit(20),
   ]);
-  if (emails.error || events.error) throw new Error("Could not load the system log");
-  return { emails: emails.data, events: events.data };
+  if (emails.error || events.error || trackingRows.error || purchases.error) throw new Error("Could not load the system log");
+  const cfg = trackingConfig();
+  const orderIds = (purchases.data ?? []).map((r: { order_id: string }) => r.order_id);
+  const ordersById = new Map<string, { stripe_session_id: string | null; total_cents: number; paid_at: string | null; customer_email: string | null }>();
+  if (orderIds.length > 0) {
+    const { data: orders } = await supabaseAdmin.from("orders").select("id,stripe_session_id,total_cents,paid_at,customer_email").in("id", orderIds);
+    for (const o of orders ?? []) ordersById.set(o.id, o);
+  }
+  const trackingPurchases = (purchases.data ?? []).map((r) => {
+    const attribution = (r.attribution ?? {}) as Record<string, unknown>;
+    const order = ordersById.get(r.order_id);
+    return {
+      id: r.id,
+      order_id: r.order_id,
+      campaign_slug: r.campaign_slug,
+      ebook_sku: r.ebook_sku,
+      source_origin: r.source_origin,
+      created_at: r.created_at,
+      hasFbc: typeof attribution.fbc === "string" && attribution.fbc.startsWith("fb.1."),
+      hasFbp: typeof attribution.fbp === "string" && attribution.fbp.startsWith("fb.1."),
+      hasFbclid: typeof attribution.fbclid === "string" && attribution.fbclid.length > 0,
+      utmSource: typeof attribution.utm_source === "string" ? attribution.utm_source : null,
+      utmMedium: typeof attribution.utm_medium === "string" ? attribution.utm_medium : null,
+      utmCampaignAlias: typeof attribution.utm_campaign === "string" ? attribution.utm_campaign : null,
+      stripe_session_id: order?.stripe_session_id ?? null,
+      total_cents: order?.total_cents ?? null,
+      paid_at: order?.paid_at ?? null,
+    };
+  });
+  return {
+    emails: emails.data,
+    events: events.data,
+    tracking: trackingRows.data,
+    trackingPurchases,
+    trackingConfig: { ok: cfg.ok, problems: cfg.problems, metaPixelId: cfg.metaPixelId },
+  };
+}
+
+export async function sendTracking(): Promise<ActionResult> {
+  const cfg = trackingConfig();
+  if (!cfg.metaPixelId && !cfg.utmifyToken) return fail(`Tracking is not configured yet: missing ${cfg.problems.join(", ")}.`);
+  try {
+    const r = await drainTrackingOutbox(25);
+    if (r.claimed === 0) return done("No pending tracking items to send.");
+    return r.failed > 0 ? fail(`${r.sent} sent, ${r.blocked} blocked, ${r.failed} still pending. See the tracking rows below.`) : done(`${r.sent} sent${r.blocked ? `, ${r.blocked} blocked` : ""}.`);
+  } catch (e) {
+    return fail(e instanceof Error ? e.message : "Tracking send failed.");
+  }
 }
 
 export async function runQueue(): Promise<ActionResult> {

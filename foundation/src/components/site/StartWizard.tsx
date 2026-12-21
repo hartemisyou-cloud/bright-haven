@@ -358,7 +358,7 @@ export function StartWizard({ variant, heading }: { variant: WizardVariant; head
               <label className="flex items-start gap-3 rounded-xl border bg-background p-4 text-sm">
                 <Checkbox checked={state.agreeTerms} onCheckedChange={(v) => set("agreeTerms", v === true)} className="mt-0.5" />
                 <span>
-                  I agree to the <Link to="/terms" className="text-highlight underline">Terms of Service</Link> and confirm that the information provided is accurate and truthful. I understand that this campaign will be reviewed by Bight Haven Foundation before going live.
+                  I agree to the <Link to="/terms" className="text-highlight underline">Terms of Service</Link> and confirm that the information provided is accurate and truthful. I understand that this campaign will be reviewed by Bright Haven Foundation before going live.
                 </span>
               </label>
             </div>

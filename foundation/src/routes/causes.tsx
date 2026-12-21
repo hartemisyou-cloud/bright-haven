@@ -13,9 +13,9 @@ export const Route = createFileRoute("/causes")({
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "Partner Causes — Bight Haven Foundation" },
-      { name: "description", content: "Explore causes and contact Bight Haven Foundation about partnerships." },
-      { property: "og:title", content: "Partner Causes — Bight Haven Foundation" },
+      { title: "Partner Causes — Bright Haven Foundation" },
+      { name: "description", content: "Explore causes and contact Bright Haven Foundation about partnerships." },
+      { property: "og:title", content: "Partner Causes — Bright Haven Foundation" },
       { property: "og:description", content: "Meet the organizations behind the campaigns you support." },
     ],
   }),
@@ -60,7 +60,7 @@ function CausesPage() {
 
         <div className="mt-16 rounded-3xl bg-sunrise p-10 text-center text-white shadow-lift">
           <h2 className="text-3xl font-bold text-white">Is your organization making a difference?</h2>
-          <p className="mx-auto mt-3 max-w-xl text-white/90">Contact Bight Haven Foundation about sharing your organization’s cause.</p>
+          <p className="mx-auto mt-3 max-w-xl text-white/90">Contact Bright Haven Foundation about sharing your organization’s cause.</p>
           <Button asChild size="lg" variant="secondary" className="mt-6">
             <Link to="/contact">Partner with us</Link>
           </Button>

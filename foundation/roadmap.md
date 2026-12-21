@@ -133,6 +133,6 @@
 - [x] Remove the direct Stripe checkout, webhook and return-page verification; checkout runs only through the Shopify central
 - [x] Replace all visitor-facing Stripe wording with neutral secure-checkout copy; no JSX/TSX production occurrences remain (13 focused tests passed)
 
-## Bight Haven visual identity
+## Bright Haven visual identity
 - [x] Apply the owner's palette, Fraunces/Instrument Sans and the uploaded logo/favicon
-- [x] Rename visible brand text from MRS Care to Bight Haven Foundation (email/domain/legal entity unchanged)
+- [x] Rename visible brand text from MRS Care to Bright Haven Foundation (email/domain/legal entity unchanged)

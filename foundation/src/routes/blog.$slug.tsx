@@ -19,7 +19,7 @@ export const Route = createFileRoute("/blog/$slug")({
       ? [
           { property: "og:type", content: "article" },
           { name: "twitter:card", content: "summary_large_image" },
-          { title: `${loaderData.title} — Bight Haven Foundation Blog` },
+          { title: `${loaderData.title} — Bright Haven Foundation Blog` },
           { name: "description", content: loaderData.excerpt },
           { property: "og:title", content: loaderData.title },
           { property: "og:description", content: loaderData.excerpt },

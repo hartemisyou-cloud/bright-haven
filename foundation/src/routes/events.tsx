@@ -10,10 +10,10 @@ export const Route = createFileRoute("/events")({
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "Events — Bight Haven Foundation" },
+      { title: "Events — Bright Haven Foundation" },
       { name: "description", content: "Upcoming galas, fundraisers, fairs, and community events hosted with our partner causes." },
-      { property: "og:title", content: "Events — Bight Haven Foundation" },
-      { property: "og:description", content: "Come together in person. Discover Bight Haven Foundation's upcoming events." },
+      { property: "og:title", content: "Events — Bright Haven Foundation" },
+      { property: "og:description", content: "Come together in person. Discover Bright Haven Foundation's upcoming events." },
     ],
   }),
   component: EventsPage,

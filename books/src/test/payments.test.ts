@@ -69,6 +69,9 @@ function world(setup: { intent?: Partial<StripeIntent>; session?: Partial<Stripe
       throw new Error("not used");
     },
     ping: async () => undefined,
+    createCampaignCheckoutSession: async () => session,
+    getAccount: async () => ({}),
+    expireSession: async () => session,
   };
   const paid = (st: OrderStatus) => st === "paid" || st === "partially_refunded" || st === "refunded";
   const store: OrderStore = {
@@ -343,10 +346,18 @@ describe("checkout session request", () => {
   });
   const body = decodeURIComponent(formEncode(params).join("&"));
 
-  it("asks for a one-off US-dollar payment with a manual capture and a required billing address", () => {
+  it("asks for a one-off US-dollar payment with a manual capture and the Checkout Studio fixed settings", () => {
     expect(body).toContain("mode=payment");
+    expect(body).toContain("ui_mode=hosted_page");
     expect(body).toContain("currency=usd");
-    expect(body).toContain("billing_address_collection=required");
+    expect(body).toContain("billing_address_collection=auto");
+    expect(body).toContain("phone_number_collection[enabled]=false");
+    expect(body).toContain("automatic_tax[enabled]=false");
+    expect(body).toContain("allow_promotion_codes=false");
+    expect(body).toContain("submit_type=auto");
+    expect(body).toContain("name_collection[individual][enabled]=true");
+    expect(body).toContain("name_collection[individual][optional]=true");
+    expect(body).toContain("origin_context=web");
     expect(body).toContain("adaptive_pricing[enabled]=false");
     expect(body).toContain("payment_intent_data[capture_method]=manual");
     expect(body).toContain("payment_method_types[0]=card");

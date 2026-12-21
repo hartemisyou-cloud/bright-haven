@@ -18,9 +18,9 @@ export const Route = createFileRoute("/")({
     links: [{ rel: "canonical", href: `${brand.domain}/` }],
     meta: [
       { property: "og:url", content: `${brand.domain}/` },
-      { title: "Bight Haven Foundation — Save a life today. One donation is all it takes." },
-      { name: "description", content: "Explore campaign stories and choose a cause to support through Bight Haven Foundation." },
-      { property: "og:title", content: "Bight Haven Foundation — Save a life today." },
+      { title: "Bright Haven Foundation — Save a life today. One donation is all it takes." },
+      { name: "description", content: "Explore campaign stories and choose a cause to support through Bright Haven Foundation." },
+      { property: "og:title", content: "Bright Haven Foundation — Save a life today." },
       { property: "og:description", content: "Explore campaign stories and choose a cause to support." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -1,5 +1,5 @@
 /**
- * Decorative watermark using the Bight Haven Foundation brand mark.
+ * Decorative watermark using the Bright Haven Foundation brand mark.
  * Renders as an absolutely-positioned image; parent must be `relative overflow-hidden`.
  */
 export function BrandWatermark({

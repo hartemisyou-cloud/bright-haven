@@ -54,7 +54,7 @@ export class StripeError extends Error {
   }
 }
 
-type Params = { [key: string]: string | number | boolean | Params | (string | Params)[] };
+export type Params = { [key: string]: string | number | boolean | Params | (string | Params)[] };
 
 export function formEncode(params: Params, prefix = ""): string[] {
   const out: string[] = [];
@@ -87,7 +87,14 @@ export function checkoutSessionParams(i: CheckoutSessionInput): Params {
     currency: "usd",
     client_reference_id: i.orderId,
     customer_email: i.customerEmail,
-    billing_address_collection: "required",
+    ui_mode: "hosted_page",
+    billing_address_collection: "auto",
+    phone_number_collection: { enabled: false },
+    automatic_tax: { enabled: false },
+    allow_promotion_codes: false,
+    submit_type: "auto",
+    name_collection: { individual: { enabled: true, optional: true } },
+    origin_context: "web",
     adaptive_pricing: { enabled: false },
     // Cards (which carry Apple Pay and Google Pay) and Link; both allow a manual capture.
     payment_method_types: ["card", "link"],
@@ -115,6 +122,9 @@ export interface StripeApi {
   listRefunds(paymentIntentId: string): Promise<StripeRefund[]>;
   createRefund(input: { paymentIntentId: string; amountCents: number; orderId: string; refundRowId: string }): Promise<StripeRefund>;
   ping(): Promise<void>;
+  createCampaignCheckoutSession(params: Params, idempotencyKey: string): Promise<StripeSession>;
+  getAccount(): Promise<Record<string, unknown>>;
+  expireSession(id: string): Promise<StripeSession>;
 }
 
 export function createStripeApi(secretKey: string, fetchImpl: typeof fetch = fetch): StripeApi {
@@ -156,5 +166,8 @@ export function createStripeApi(secretKey: string, fetchImpl: typeof fetch = fet
     ping: async () => {
       await call("GET", "/payment_intents", { limit: 1 });
     },
+    createCampaignCheckoutSession: (params, key) => call("POST", "/checkout/sessions", params, key),
+    getAccount: () => call("GET", "/account"),
+    expireSession: (id) => call("POST", `/checkout/sessions/${encodeURIComponent(id)}/expire`),
   };
 }

@@ -4,7 +4,7 @@ import { brand } from "@/config/brand";
 type Variant = "full" | "short" | "icon" | "reverse";
 
 /**
- * Bight Haven Foundation brand mark.
+ * Bright Haven Foundation brand mark.
  * Horizontal lockup (heart + people symbol with wordmark) for normal spaces,
  * symbol-only for tight spaces such as mobile icons.
  */

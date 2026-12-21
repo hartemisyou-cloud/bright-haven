@@ -6,10 +6,10 @@ export const Route = createFileRoute("/start/yourself")({
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "Start a Campaign for Yourself — Bight Haven Foundation" },
+      { title: "Start a Campaign for Yourself — Bright Haven Foundation" },
       { name: "description", content: "Share a fundraiser for yourself, your pet, or a personal project." },
-      { property: "og:title", content: "Start a Campaign for Yourself — Bight Haven Foundation" },
-      { property: "og:description", content: "Launch your fundraiser on Bight Haven Foundation in a few minutes." },
+      { property: "og:title", content: "Start a Campaign for Yourself — Bright Haven Foundation" },
+      { property: "og:description", content: "Launch your fundraiser on Bright Haven Foundation in a few minutes." },
     ],
   }),
   component: () => <StartWizard variant="yourself" heading="Start a campaign for yourself" />,

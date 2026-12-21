@@ -15,10 +15,10 @@ export const Route = createFileRoute("/blog")({
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "Blog — Bight Haven Foundation" },
+      { title: "Blog — Bright Haven Foundation" },
       { name: "description", content: "Stories from the community and fundraising tips that help you launch stronger campaigns." },
-      { property: "og:title", content: "Blog — Bight Haven Foundation" },
-      { property: "og:description", content: "Read stories, tips, and updates from the Bight Haven Foundation community." },
+      { property: "og:title", content: "Blog — Bright Haven Foundation" },
+      { property: "og:description", content: "Read stories, tips, and updates from the Bright Haven Foundation community." },
     ],
   }),
   component: BlogPage,
