@@ -42,6 +42,7 @@ import { Route as AuthenticatedOrdersOrderNumberRouteImport } from './routes/_au
 import { Route as ApiDownloadsTokenRouteImport } from './routes/api/downloads.$token'
 import { Route as CheckoutAfterTokenRouteImport } from './routes/checkout.after.$token'
 import { Route as CheckoutReceiptTokenRouteImport } from './routes/checkout.receipt.$token'
+import { Route as ApiPublicAttributionRegisterRouteImport } from './routes/api/public/attribution.register'
 import { Route as ApiPublicCheckoutStartRouteImport } from './routes/api/public/checkout/start'
 import { Route as ApiPublicJobsEmailQueueRouteImport } from './routes/api/public/jobs.email-queue'
 import { Route as ApiPublicStripeWebhookRouteImport } from './routes/api/public/stripe.webhook'
@@ -219,6 +220,12 @@ const CheckoutReceiptTokenRoute = CheckoutReceiptTokenRouteImport.update({
   path: '/checkout/receipt/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAttributionRegisterRoute =
+  ApiPublicAttributionRegisterRouteImport.update({
+    id: '/api/public/attribution/register',
+    path: '/api/public/attribution/register',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicCheckoutStartRoute = ApiPublicCheckoutStartRouteImport.update({
   id: '/api/public/checkout/start',
   path: '/api/public/checkout/start',
@@ -273,6 +280,7 @@ export interface FileRoutesByFullPath {
   '/checkout/after/$token': typeof CheckoutAfterTokenRoute
   '/checkout/receipt/$token': typeof CheckoutReceiptTokenRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
+  '/api/public/attribution/register': typeof ApiPublicAttributionRegisterRoute
   '/api/public/checkout/start': typeof ApiPublicCheckoutStartRoute
   '/api/public/jobs/email-queue': typeof ApiPublicJobsEmailQueueRoute
   '/api/public/stripe/webhook': typeof ApiPublicStripeWebhookRoute
@@ -310,6 +318,7 @@ export interface FileRoutesByTo {
   '/checkout/after/$token': typeof CheckoutAfterTokenRoute
   '/checkout/receipt/$token': typeof CheckoutReceiptTokenRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
+  '/api/public/attribution/register': typeof ApiPublicAttributionRegisterRoute
   '/api/public/checkout/start': typeof ApiPublicCheckoutStartRoute
   '/api/public/jobs/email-queue': typeof ApiPublicJobsEmailQueueRoute
   '/api/public/stripe/webhook': typeof ApiPublicStripeWebhookRoute
@@ -350,6 +359,7 @@ export interface FileRoutesById {
   '/checkout/after/$token': typeof CheckoutAfterTokenRoute
   '/checkout/receipt/$token': typeof CheckoutReceiptTokenRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
+  '/api/public/attribution/register': typeof ApiPublicAttributionRegisterRoute
   '/api/public/checkout/start': typeof ApiPublicCheckoutStartRoute
   '/api/public/jobs/email-queue': typeof ApiPublicJobsEmailQueueRoute
   '/api/public/stripe/webhook': typeof ApiPublicStripeWebhookRoute
@@ -390,6 +400,7 @@ export interface FileRouteTypes {
     | '/checkout/after/$token'
     | '/checkout/receipt/$token'
     | '/admin/'
+    | '/api/public/attribution/register'
     | '/api/public/checkout/start'
     | '/api/public/jobs/email-queue'
     | '/api/public/stripe/webhook'
@@ -427,6 +438,7 @@ export interface FileRouteTypes {
     | '/checkout/after/$token'
     | '/checkout/receipt/$token'
     | '/admin'
+    | '/api/public/attribution/register'
     | '/api/public/checkout/start'
     | '/api/public/jobs/email-queue'
     | '/api/public/stripe/webhook'
@@ -466,6 +478,7 @@ export interface FileRouteTypes {
     | '/checkout/after/$token'
     | '/checkout/receipt/$token'
     | '/_authenticated/admin/'
+    | '/api/public/attribution/register'
     | '/api/public/checkout/start'
     | '/api/public/jobs/email-queue'
     | '/api/public/stripe/webhook'
@@ -493,6 +506,7 @@ export interface RootRouteChildren {
   ApiDownloadsTokenRoute: typeof ApiDownloadsTokenRoute
   CheckoutAfterTokenRoute: typeof CheckoutAfterTokenRoute
   CheckoutReceiptTokenRoute: typeof CheckoutReceiptTokenRoute
+  ApiPublicAttributionRegisterRoute: typeof ApiPublicAttributionRegisterRoute
   ApiPublicCheckoutStartRoute: typeof ApiPublicCheckoutStartRoute
   ApiPublicJobsEmailQueueRoute: typeof ApiPublicJobsEmailQueueRoute
   ApiPublicStripeWebhookRoute: typeof ApiPublicStripeWebhookRoute
@@ -732,6 +746,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CheckoutReceiptTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/attribution/register': {
+      id: '/api/public/attribution/register'
+      path: '/api/public/attribution/register'
+      fullPath: '/api/public/attribution/register'
+      preLoaderRoute: typeof ApiPublicAttributionRegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/checkout/start': {
       id: '/api/public/checkout/start'
       path: '/api/public/checkout/start'
@@ -831,6 +852,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiDownloadsTokenRoute: ApiDownloadsTokenRoute,
   CheckoutAfterTokenRoute: CheckoutAfterTokenRoute,
   CheckoutReceiptTokenRoute: CheckoutReceiptTokenRoute,
+  ApiPublicAttributionRegisterRoute: ApiPublicAttributionRegisterRoute,
   ApiPublicCheckoutStartRoute: ApiPublicCheckoutStartRoute,
   ApiPublicJobsEmailQueueRoute: ApiPublicJobsEmailQueueRoute,
   ApiPublicStripeWebhookRoute: ApiPublicStripeWebhookRoute,

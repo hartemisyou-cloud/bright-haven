@@ -88,6 +88,8 @@ const LANDING_HOSTS = new Set([
   "www.mrs-care.org",
   "heartunitedfoundation.org",
   "www.heartunitedfoundation.org",
+  "brighthavenfoundation.org",
+  "www.brighthavenfoundation.org",
 ]);
 
 export function cleanLandingPage(v: string | null | undefined): string | undefined {

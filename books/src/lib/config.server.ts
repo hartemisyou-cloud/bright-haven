@@ -72,6 +72,11 @@ export function centralCheckoutKey(): string | null {
   return key.length >= 32 ? key : null;
 }
 
+export function hubAttributionSecret(): string | null {
+  const secret = process.env["HUB_ATTRIBUTION_SECRET"] || "";
+  return secret.length >= 32 ? secret : null;
+}
+
 export function publicStoreUrl(): string | null {
   const raw = (process.env["PUBLIC_STORE_URL"] || "").replace(/\/+$/, "");
   return /^https:\/\/[^/\s]+$/.test(raw) ? raw : null;
