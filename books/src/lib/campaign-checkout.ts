@@ -92,6 +92,6 @@ export function buildCampaignCheckoutParameters(input: {
     ],
     success_url: `${origin}/checkout/after/${encodeURIComponent(input.successToken)}`,
     cancel_url: `${origin}/checkout/after/${encodeURIComponent(input.cancelToken)}?cancel=1`,
-    statement_descriptor: "BRIGHT HAVEN",
+    payment_intent_data: { statement_descriptor: "BRIGHT HAVEN" },
   };
 }

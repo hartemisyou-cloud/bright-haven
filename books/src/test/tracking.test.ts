@@ -93,7 +93,8 @@ describe("campaign checkout isolation", () => {
     expect(p.ui_mode).toBe("hosted_page");
     expect(p.adaptive_pricing).toEqual({ enabled: true });
     expect(p.payment_method_types).toEqual(["card"]);
-    expect(p.statement_descriptor).toBe("BRIGHT HAVEN");
+    expect(p.payment_intent_data.statement_descriptor).toBe("BRIGHT HAVEN");
+    expect(p.statement_descriptor).toBeUndefined();
     expect(p.success_url).toContain("/checkout/after/tok_success_1234567890abcdef");
     expect(p.cancel_url).toContain("/checkout/after/tok_cancel_1234567890abcdef?cancel=1");
     expect(p.metadata.fulfillment).toBe(FULFILLMENT);
