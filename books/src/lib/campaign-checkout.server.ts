@@ -94,7 +94,13 @@ export async function startCampaignCheckout(
   if (!ticketCents || ticketCents !== payload.context.amount_cents) {
     return { status: 422, body: { error: "amount_mismatch" } };
   }
-  const mapped = await loadMappedProduct(ticketCents);
+  let mapped;
+  try {
+    mapped = await loadMappedProduct(ticketCents);
+  } catch (err) {
+    console.error("[checkout/start] loadMappedProduct failed", { ticketCents, err: err instanceof Error ? err.message : String(err) });
+    return { status: 502, body: { error: "product_lookup_failed" } };
+  }
   if (!mapped || !mapped.published || !mapped.sales_enabled || mapped.price_cents !== ticketCents || mapped.currency !== "USD") {
     return { status: 422, body: { error: "ticket_not_for_sale" } };
   }
@@ -102,13 +108,25 @@ export async function startCampaignCheckout(
   const ctx = payload.context;
   const ip = ctx.client_ip_address ?? opts.clientIp ?? null;
   const ua = ctx.client_user_agent ?? opts.clientUserAgent ?? null;
-  const ipHash = ip ? await hashIdentifier(ip, process.env["TRACKING_HASH_SECRET"] ?? "bright-haven") : "0".repeat(64);
-  const uaHash = ua ? await hashIdentifier(ua, process.env["TRACKING_HASH_SECRET"] ?? "bright-haven") : "0".repeat(64);
+  let ipHash, uaHash;
+  try {
+    ipHash = ip ? await hashIdentifier(ip, process.env["TRACKING_HASH_SECRET"] ?? "bright-haven") : "0".repeat(64);
+    uaHash = ua ? await hashIdentifier(ua, process.env["TRACKING_HASH_SECRET"] ?? "bright-haven") : "0".repeat(64);
+  } catch (err) {
+    console.error("[checkout/start] hashIdentifier failed", { err: err instanceof Error ? err.message : String(err) });
+    return { status: 502, body: { error: "hash_failed" } };
+  }
   const alias = ctx.utm_campaign;
   const slug = aliasToSlug(alias);
   const sourceOrigin = FOUNDATION_ORIGIN_FALLBACK;
 
-  const policies = await policyVersions();
+  let policies;
+  try {
+    policies = await policyVersions();
+  } catch (err) {
+    console.error("[checkout/start] policyVersions failed", { err: err instanceof Error ? err.message : String(err) });
+    return { status: 502, body: { error: "policies_failed" } };
+  }
   const consent = consentFromPolicies(policies);
   const termsVersion = consent.termsVersion ?? "2026-12-16.4";
   const termsHash = await sha256Hex(consent.snapshotHashInput);
@@ -163,6 +181,7 @@ export async function startCampaignCheckout(
     p_client_user_agent: ua as unknown as string,
   });
   if (error) {
+    console.error("[checkout/start] create_campaign_order RPC failed", { sku: line.sku, ticketCents, message: error.message, code: (error as {code?:string}).code, hint: (error as {hint?:string}).hint });
     if (error.message.includes("RF_RATE_LIMIT")) return { status: 429, body: { error: "rate_limited" } };
     if (error.message.includes("RF_TICKET_UNMAPPED")) return { status: 422, body: { error: "ticket_unmapped" } };
     return { status: 502, body: { error: "order_creation_failed" } };
@@ -203,6 +222,8 @@ export async function startCampaignCheckout(
     await supabaseAdmin.from("orders").update({ stripe_session_id: session.id }).eq("id", order.id);
     return { status: 200, body: { status: "created", attemptId: order.id, checkoutUrl: session.url } };
   } catch (err) {
+    if (err instanceof StripeError) console.error("[checkout/start] Stripe session failed", { status: err.status, code: err.code, message: err.message, orderId: order.id });
+    else console.error("[checkout/start] openStripeSession non-Stripe throw", { orderId: order.id, err: err instanceof Error ? err.message : String(err) });
     if (err instanceof StripeError && err.status === 429) return { status: 202, body: { status: "in_progress", retryAfterMs: 1000 } };
     if (err instanceof StripeError && err.status >= 500) return { status: 503, body: { error: "stripe_unavailable" } };
     return { status: 502, body: { error: "checkout_creation_failed" } };
