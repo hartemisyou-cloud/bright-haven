@@ -6,12 +6,12 @@ export const brand = {
   mission:
     "We refuse to let families face the impossible alone. Read campaign stories and contact us with questions. Secure checkout · SSL encrypted.",
   ein: "EIN: 00-0000000",
-  supportEmail: "contact@mrs-care.org",
+  supportEmail: "contact@brighthavenfoundation.org",
   // Canonical production origin (no trailing slash). Drives canonical, og:url,
   // og:image, JSON-LD and sitemap URLs.
-  domain: "https://www.mrs-care.org",
+  domain: "https://www.brighthavenfoundation.org",
   legal: {
-    entity: "Heart United Foundation, Inc.",
+    entity: "Bright Haven Foundation, Inc.",
     entityType: "Delaware nonprofit corporation",
     taxStatus: "501(c)(3) public charity",
     address: {
@@ -24,11 +24,11 @@ export const brand = {
     },
     governingState: "Delaware",
     disputeVenue: "New Castle County, Delaware",
-    privacyEmail: "contact@mrs-care.org",
-    legalEmail: "contact@mrs-care.org",
-    refundsEmail: "contact@mrs-care.org",
-    trustEmail: "contact@mrs-care.org",
-    dmcaEmail: "contact@mrs-care.org",
+    privacyEmail: "contact@brighthavenfoundation.org",
+    legalEmail: "contact@brighthavenfoundation.org",
+    refundsEmail: "contact@brighthavenfoundation.org",
+    trustEmail: "contact@brighthavenfoundation.org",
+    dmcaEmail: "contact@brighthavenfoundation.org",
   },
   social: {
     instagram: "https://instagram.com/",

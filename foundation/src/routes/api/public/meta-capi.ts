@@ -20,7 +20,7 @@ const ALLOWED_EVENTS = new Set([
   "CompleteRegistration",
 ]);
 
-const SITE_HOSTS = new Set(["heartunitedfoundation.org", "www.heartunitedfoundation.org"]);
+const SITE_HOSTS = new Set(["brighthavenfoundation.org", "www.brighthavenfoundation.org", "mrs-care.org", "www.mrs-care.org", "heartunitedfoundation.org", "www.heartunitedfoundation.org"]);
 
 /** event_source_url must be an http(s) page on this site (or the serving host, e.g. preview). */
 function isOwnPageUrl(raw: string, requestHost: string | null): boolean {

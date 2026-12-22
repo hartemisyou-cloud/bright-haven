@@ -5,7 +5,7 @@ import { campaigns, blogPosts } from "../src/data/mockData";
 import { brand } from "../src/config/brand";
 
 // SITE_URL is an optional override, but the sitemap may only ever point at the
-// canonical MRS Care origin. Any other origin, protocol, credentials,
+// canonical Bright Haven Foundation origin. Any other origin, protocol, credentials,
 // query or path is rejected with a clear error (no secret values echoed).
 function resolveBaseUrl(): string {
   const raw = process.env.SITE_URL;
@@ -14,10 +14,10 @@ function resolveBaseUrl(): string {
   try {
     url = new URL(raw);
   } catch {
-    throw new Error("SITE_URL is not a valid absolute URL; expected https://www.mrs-care.org");
+    throw new Error("SITE_URL is not a valid absolute URL; expected https://www.brighthavenfoundation.org");
   }
   const host = url.hostname.toLowerCase();
-  const canonical = host === "www.mrs-care.org" || host === "mrs-care.org";
+  const canonical = host === "www.brighthavenfoundation.org" || host === "brighthavenfoundation.org";
   if (
     url.protocol !== "https:" ||
     !canonical ||
@@ -29,7 +29,7 @@ function resolveBaseUrl(): string {
     (url.pathname !== "" && url.pathname !== "/")
   ) {
     throw new Error(
-      "SITE_URL must be the canonical MRS Care origin (https://www.mrs-care.org); other origins, protocols, credentials, ports, paths or queries are not allowed",
+      "SITE_URL must be the canonical Bright Haven Foundation origin (https://www.brighthavenfoundation.org); other origins, protocols, credentials, ports, paths or queries are not allowed",
     );
   }
   return brand.domain;

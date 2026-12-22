@@ -36,18 +36,18 @@ describe("legacy storage key migration", () => {
 });
 
 describe("canonical domain", () => {
-  test("brand.domain is the Heart United www origin", () => {
-    expect(brand.domain).toBe("https://www.mrs-care.org");
+  test("brand.domain is the Bright Haven www origin", () => {
+    expect(brand.domain).toBe("https://www.brighthavenfoundation.org");
   });
-  test("sitemap uses absolute Heart United URLs only", () => {
+  test("sitemap uses absolute Bright Haven URLs only", () => {
     const xml = readFileSync("public/sitemap.xml", "utf8");
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
     expect(locs.length).toBeGreaterThan(50);
-    for (const l of locs) expect(l.startsWith("https://www.mrs-care.org/")).toBe(true);
+    for (const l of locs) expect(l.startsWith("https://www.brighthavenfoundation.org/")).toBe(true);
     expect(xml).not.toMatch(/freehearts/i);
   });
   test("robots points at the sitemap", () => {
-    expect(readFileSync("public/robots.txt", "utf8")).toContain("Sitemap: https://www.mrs-care.org/sitemap.xml");
+    expect(readFileSync("public/robots.txt", "utf8")).toContain("Sitemap: https://www.brighthavenfoundation.org/sitemap.xml");
   });
 });
 
@@ -62,18 +62,18 @@ describe("sitemap generator SITE_URL guard", () => {
     const before = readFileSync("public/sitemap.xml", "utf8");
     const r = runGenerator("https://freeheartsfoundation.org");
     expect(r.status).not.toBe(0);
-    expect(r.stderr).toMatch(/canonical MRS Care origin/);
+    expect(r.stderr).toMatch(/canonical Bright Haven Foundation origin/);
     expect(r.stderr).not.toMatch(/freeheartsfoundation\.org/);
     expect(readFileSync("public/sitemap.xml", "utf8")).toBe(before);
   });
 
   test("rejects non-https, credentials, port, path and query", () => {
     for (const bad of [
-      "http://www.mrs-care.org",
-      "https://user:pass@www.mrs-care.org",
-      "https://www.mrs-care.org:8443",
-      "https://www.mrs-care.org/sub",
-      "https://www.mrs-care.org/?x=1",
+      "http://www.brighthavenfoundation.org",
+      "https://user:pass@www.brighthavenfoundation.org",
+      "https://www.brighthavenfoundation.org:8443",
+      "https://www.brighthavenfoundation.org/sub",
+      "https://www.brighthavenfoundation.org/?x=1",
       "https://evil.com",
       "not-a-url",
     ]) {
@@ -82,11 +82,11 @@ describe("sitemap generator SITE_URL guard", () => {
   });
 
   test("accepts the apex and normalizes it to the www canonical origin", () => {
-    const r = runGenerator("https://mrs-care.org/");
+    const r = runGenerator("https://brighthavenfoundation.org/");
     expect(r.status, r.stderr).toBe(0);
     const xml = readFileSync("public/sitemap.xml", "utf8");
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
     expect(locs.length).toBeGreaterThan(50);
-    for (const l of locs) expect(l.startsWith("https://www.mrs-care.org/")).toBe(true);
+    for (const l of locs) expect(l.startsWith("https://www.brighthavenfoundation.org/")).toBe(true);
   });
 });

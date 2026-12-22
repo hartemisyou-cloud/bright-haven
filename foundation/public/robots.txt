@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.mrs-care.org/sitemap.xml
+Sitemap: https://www.brighthavenfoundation.org/sitemap.xml
