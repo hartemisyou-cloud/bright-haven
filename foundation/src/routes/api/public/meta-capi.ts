@@ -4,7 +4,7 @@ import { cleanFbcValue } from "@/lib/attribution-core";
 import { clientIpFrom } from "@/lib/hub-attribution";
 
 const GRAPH_VERSION = "v21.0";
-const EXPECTED_PIXEL_ID = "3390495704454901"; // must match the browser Pixel and the central hub
+const EXPECTED_PIXEL_ID = "1152582120494215"; // must match the browser Pixel and the central hub
 const TIMEOUT_MS = 8000;
 
 // Funnel events only. Purchase/Donate are NEVER accepted here: the central hub

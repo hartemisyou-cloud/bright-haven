@@ -5,7 +5,7 @@ type Handler = (ctx: { request: Request }) => Promise<Response>;
 const POST = (Route.options as unknown as { server: { handlers: { POST: Handler } } }).server.handlers.POST;
 
 const TOKEN = "test_token_value_not_real";
-const PIXEL = "3390495704454901";
+const PIXEL = "1152582120494215";
 const ORIGIN = "https://www.heartunitedfoundation.org";
 
 function req(body: unknown, headers: Record<string, string> = {}) {

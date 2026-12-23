@@ -4,7 +4,7 @@ import { currentClickFbc } from "@/lib/attribution";
 // Every browser event is mirrored server-side with the SAME event_id so Meta
 // deduplicates the pair instead of double-counting.
 
-export const META_PIXEL_ID = "3390495704454901";
+export const META_PIXEL_ID = "1152582120494215";
 
 declare global {
   interface Window {
