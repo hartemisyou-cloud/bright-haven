@@ -1,4 +1,5 @@
 import { campaigns, type Campaign } from "./mockData";
+import { liviaCampaign } from "./livia-campaign";
 import { publicNarrativeParagraphs } from "./campaign-narrative";
 import { publicCampaignImage } from "@/lib/campaign-media";
 
@@ -18,4 +19,4 @@ export function toPublicCampaign(c: Campaign): PublicCampaign {
   };
 }
 
-export const publicCampaigns = campaigns.map(toPublicCampaign);
+export const publicCampaigns = [liviaCampaign, ...campaigns.map(toPublicCampaign)];
