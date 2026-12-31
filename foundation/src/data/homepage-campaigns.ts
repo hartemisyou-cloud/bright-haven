@@ -2,6 +2,7 @@ import type { PublicCampaign as Campaign } from "@/data/public-campaigns";
 
 /** Owner-imported campaigns and existing homepage priorities, in display order. */
 export const HOME_PRIORITY_IDS = [
+  "livia",
   "support-wyatts-battle-against-terminal-cancer",
   "help-me-threw-my-stage-4-cancer-n-my-child-ill-leave-behind",
   "NathansBrainTumor",

@@ -1,4 +1,5 @@
-/** Explicit primary-source snapshots. Never read financial/history fields from legacy campaign data. */export interface HistoricalDonation { name: string; amount: number; currency: "USD" | "EUR" | "NGN"; donatedAt?: string; anonymous?: boolean; message?: string }export interface CampaignHistory { platform: "GoFundMe" | "Owner backup"; recordedAt: string; sourceUrl: string; sourceDoc: string; currency: "USD" | "EUR"; raised: number; goal: number; donationCount: number; createdAt?: string; donations: HistoricalDonation[] }const catalog: Readonly<Record<string, CampaignHistory>> = {
+import { liviaHistory } from "./livia-campaign";
+/** Explicit primary-source snapshots. Never read financial/history fields from legacy campaign data. */export interface HistoricalDonation { name: string; amount: number; currency: "USD" | "EUR" | "NGN"; donatedAt?: string; anonymous?: boolean; message?: string }export interface CampaignHistory { platform: "GoFundMe" | "Owner backup" | "Free Wings Foundation"; recordedAt: string; sourceUrl: string; sourceDoc: string; currency: "USD" | "EUR"; raised: number; goal: number; donationCount: number; createdAt?: string; donations: HistoricalDonation[] }const catalog: Readonly<Record<string, CampaignHistory>> = {
   "support-wyatts-battle-against-terminal-cancer": {
     "platform": "GoFundMe",
     "recordedAt": "2026-11-09",
@@ -983,6 +984,7 @@
     return { ...donation, name, amount, currency: "USD" as const, donatedAt, anonymous, ...(message ? { message } : {}) };
   });
   return { ...history, donations };}export function campaignHistory(id: string): CampaignHistory | undefined {
+  if (id === "livia") return liviaHistory;
   const raw = Object.hasOwn(catalog, id) ? catalog[id] : Object.hasOwn(ownerBackupHistory, id) ? ownerBackupHistory[id] : undefined;
   return raw ? normalizeDonorFeed(raw) : undefined;}
 
